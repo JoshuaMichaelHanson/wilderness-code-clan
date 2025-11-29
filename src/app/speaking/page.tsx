@@ -41,16 +41,16 @@ function Appearance({
 }
 
 export const metadata: Metadata = {
-  title: 'Speaking',
+  title: 'Travel',
   description:
-    'I’ve spoken at events all around the world and been interviewed for many podcasts.',
+    'Travel Page',
 }
 
 export default function Speaking() {
   return (
     <SimpleLayout
-      title="I’ve spoken at events all around the world and been interviewed for many podcasts."
-      intro="One of my favorite ways to share my ideas is live on stage, where there’s so much more communication bandwidth than there is in writing, and I love podcast interviews because they give me the opportunity to answer questions instead of just present my opinions."
+      title="I love to travel and have been to a lot of great places.  Here are just a few of my journeys."
+      intro="While I love to spend my PTO in the mountains snowboarding we also travel to many other locations.  The journes are documented here."
     >
       <div className="space-y-20">
         <SpeakingSection title="Conferences">
