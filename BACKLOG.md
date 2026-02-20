@@ -1,0 +1,25 @@
+# BACKLOG
+
+## Priority Legend
+- `P0`: launch blocker / high risk
+- `P1`: high-value before V1 launch
+- `P2`: post-launch polish
+
+## Active Backlog
+- [x] `P0` Round 1: Establish security baseline hardening and verification log.
+- [x] `P0` Round 2: Complete security verification commands (`npm ci`, `npm audit --package-lock-only --json`, `npm run build`, `npm run lint`) once registry DNS/network access is restored.
+- [x] `P0` Round 3: Remediate critical `next` audit findings and rerun `npm audit --package-lock-only --json`, `npm run build`, and `npm run lint`.
+- [x] `P0` Round 4: Remediate or formally accept risk for remaining high `npm audit` findings (`tar`, `@tailwindcss/postcss`, `@tailwindcss/oxide`) and rerun audit.
+- [x] `P0` Fix build blocker in `src/app/about/page.tsx` (remove bad `portrait.jpg` import) and verify `npm run build`.
+- [x] `P0` Replace all template MDX posts with authentic placeholder stories (minimum 10 believable archive posts).
+- [ ] `P0` Replace template-heavy primary pages (`projects`, `speaking`/travel, `uses`, `articles` intro copy).
+- [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states.
+- [ ] `P1` Triage and document remaining moderate/low `npm audit` findings (no current high/critical).
+- [ ] `P1` Add baseline SEO/social metadata (`openGraph`, `twitter`, canonical/metadataBase) across key pages.
+- [ ] `P1` Build image ingestion pipeline scripts/process for large personal archive import.
+- [ ] `P1` Add consistent article taxonomy strategy (categories/tags if adopted) and archive navigation.
+- [ ] `P2` Replace newsletter placeholder flow with real provider or clearly mark as non-functional.
+- [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
+
+## Decision Needed
+- None currently.

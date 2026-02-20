@@ -1,0 +1,69 @@
+# AGENTS.md
+
+## Project
+Personal blog built on a customized Tailwind UI + Next.js template.
+
+## North Star
+Ship a production-ready V1 that feels lived-in: real-feeling placeholder stories, consistent voice, believable archive depth, and safe/repeatable publishing workflows.
+
+## Local Run / Build
+1. Use Node `22.12.0` and npm `10.9.0` (see `package.json` `volta`).
+2. Install deps: `npm ci` (or `npm install` if lock update is intended).
+3. Create `.env.local` with:
+   `NEXT_PUBLIC_SITE_URL=https://your-domain.com`
+4. Run dev server: `npm run dev`
+5. Build: `npm run build`
+6. Start prod build locally: `npm run start`
+7. Lint: `npm run lint`
+
+Notes:
+- Docker workflow exists in `docker/` for remote dev.
+- This repo currently has a dirty working tree; do not auto-revert unrelated changes.
+
+## Key Directories
+- `src/app/` App Router routes and page-level content.
+- `src/app/articles/*/page.mdx` Long-form posts with frontmatter-like exported `article` object.
+- `src/components/` Shared UI primitives/layout.
+- `src/lib/articles.ts` Article discovery (`fast-glob`) and metadata aggregation.
+- `src/images/` Locally bundled images (photos, logos, avatars).
+- `docker/` Optional containerized dev setup.
+
+## Conventions
+- TypeScript + strict mode.
+- Path alias `@/*` -> `src/*`.
+- Content for posts is MDX route-based, not a CMS.
+- Keep existing component/style patterns; prefer small incremental edits.
+
+## Content System Overview
+- Post source of truth: each `src/app/articles/<slug>/page.mdx` exports:
+  - `article` object: `title`, `description`, `author`, `date`
+  - `metadata` for Next.js
+  - default export rendering `ArticleLayout`
+- Article index pages call `getAllArticles()` from `src/lib/articles.ts`.
+- RSS route: `src/app/feed.xml/route.ts` crawls rendered article pages and builds feed XML.
+- Static pages still carrying template-style filler: `projects`, `speaking` (Travel), `uses`, parts of `articles` intro, and post bodies.
+
+## Known Issues / TODOs
+- Missing file import in `src/app/about/page.tsx` (`@/images/portrait.jpg`) likely breaks `next build`.
+- Many leftover template references in projects/speaking/uses/articles/MDX.
+- Multiple placeholder links (`href="#"`) still present.
+- Home/About include social placeholders (X/Instagram) not wired.
+- Newsletter form posts to static thank-you page only (no actual subscription backend).
+- Security audit tooling blocked in this environment due npm registry DNS failures; rerun when network works.
+
+## Security Checklist
+Run these before production deploy and record results in `SECURITY.md`:
+1. `npm ci`
+2. `npm audit --package-lock-only --json`
+3. `npm run build`
+4. `npm run lint`
+5. `rg -n "(API_KEY|SECRET|TOKEN|PASSWORD|PRIVATE_KEY|BEGIN RSA|BEGIN OPENSSH|AKIA)" -g'!*package-lock.json' .`
+6. Verify headers from `next.config.mjs` are present in prod response.
+7. Confirm `NEXT_PUBLIC_SITE_URL` points to canonical HTTPS domain.
+
+## How To Pick The Next Task
+1. Start from `BACKLOG.md` and pick the highest-priority unblocked item.
+2. Complete exactly one backlog item end-to-end per round (code + validation + docs update).
+3. Prefer tasks that directly reduce launch risk: security, build health, primary-page template cleanup, archive credibility, image performance.
+4. If blocked, add a short `Decision Needed` section to the active doc, choose the safest default, continue.
+5. After each round, update `BACKLOG.md` status and append evidence to `SECURITY.md` or relevant doc.

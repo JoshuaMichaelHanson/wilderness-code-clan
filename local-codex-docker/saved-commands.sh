@@ -7,7 +7,7 @@ docker volume create devhome-wilderness-blog
 # run (FIRST TIME / WHEN CLOSED / CHANGED)
 docker run -d --name devbox-wilderness-blog `
   -p 3333:22 `
-  -p 3000:3000 `
+  -p 0.0.0.0:3000:3000 `
   -e NODE_OPTIONS=--dns-result-order=ipv4first `
   --add-host=host.docker.internal:host-gateway `
   -e SNOWSLEUTH_LLM_BASE_URL=http://host.docker.internal:1234 `
@@ -15,19 +15,6 @@ docker run -d --name devbox-wilderness-blog `
   -v devhome-wilderness-blog:/home/ubuntu `
   devbox-codex:latest
 
-# backup says hard coding the --dns can actually make it worse even tho needed for other projects in past
-# run (FIRST TIME / WHEN CLOSED / CHANGED)
-docker run -d --name devbox-wilderness-blog `
-  -p 3333:22 `
-  -p 3000:3000 `
-  -e NODE_OPTIONS=--dns-result-order=ipv4first `
-  --dns 1.1.1.1 `
-  --dns 8.8.8.8 `
-  --add-host=host.docker.internal:host-gateway `
-  -e SNOWSLEUTH_LLM_BASE_URL=http://host.docker.internal:1234 `
-  -v ${PWD}:/workspace `
-  -v devhome-wilderness-blog:/home/ubuntu `
-  devbox-codex:latest
 
 # powershell
 curl.exe -I http://localhost:3000
@@ -42,6 +29,7 @@ ssh-keygen -t ed25519 -C "intellij-devbox"
 
 
 
+
 # move keys to container (FIRST TIME)
 $pub = Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
 
@@ -50,6 +38,7 @@ docker exec -u root devbox-wilderness-blog bash -lc "cat > /home/ubuntu/.ssh/aut
 $pub
 EOF"
 docker exec -u root devbox-wilderness-blog bash -lc "chown ubuntu:1000 /home/ubuntu/.ssh/authorized_keys && chmod 600 /home/ubuntu/.ssh/authorized_keys"
+
 
 
 # test access (FIRST TIME)
@@ -102,6 +91,21 @@ codex
 curl http://10.5.0.2:1234/v1/models
 
 http://10.5.0.2:1234
+
+
+# backup says hard coding the --dns can actually make it worse even tho needed for other projects in past
+# run (FIRST TIME / WHEN CLOSED / CHANGED)
+docker run -d --name devbox-wilderness-blog `
+  -p 3333:22 `
+  -p 3000:3000 `
+  -e NODE_OPTIONS=--dns-result-order=ipv4first `
+  --dns 1.1.1.1 `
+  --dns 8.8.8.8 `
+  --add-host=host.docker.internal:host-gateway `
+  -e SNOWSLEUTH_LLM_BASE_URL=http://host.docker.internal:1234 `
+  -v ${PWD}:/workspace `
+  -v devhome-wilderness-blog:/home/ubuntu `
+  devbox-codex:latest
 
 # **********************************************************************************************************************
 # initial prompt

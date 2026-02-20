@@ -10,7 +10,6 @@ import {
   LinkedInIcon,
   XIcon,
 } from '@/components/SocialIcons'
-import portraitImage from '@/images/portrait.jpg'
 import jmhPortraitImage from '@/images/jmh-portrait.jpg'
 
 function SocialLink({
