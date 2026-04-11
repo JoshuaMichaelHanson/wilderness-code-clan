@@ -1,17 +1,36 @@
 FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
-ARG NODE_VERSION=22.12.0
+ARG NODE_VERSION=22
 # If you want to pin npm too, set a version (optional):
 # ARG NPM_VERSION=10.9.2
 
-# Install base tools (NO ubuntu nodejs/npm)
+# -----------------------------
+# Base OS + core runtime tools
+# -----------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates curl git openssh-server sudo \
-    build-essential pkg-config \
-    python3 python3-pip \
+    ca-certificates curl wget unzip zip xz-utils tar \
+    git git-lfs openssh-server openssh-client sudo \
+    less nano vim-tiny \
+    jq yq \
+    ripgrep fd-find fzf bat tree \
+    tmux rsync \
+    procps psmisc lsof strace \
+    netcat-openbsd dnsutils iputils-ping \
+    build-essential pkg-config gcc g++ make \
+    python3 python3-pip python3-dev python3-venv \
+    tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd poppler-utils \
     openjdk-17-jdk \
+    sqlite3 \
+    shellcheck \
+    visidata \
   && rm -rf /var/lib/apt/lists/*
+
+# Optional nicety: make fd available as "fd"
+RUN ln -s /usr/bin/fdfind /usr/local/bin/fd
+
+# Optional nicety: make bat available as "bat"
+RUN ln -s /usr/bin/batcat /usr/local/bin/bat || true
 
 # Ensure sshd runtime dir exists
 RUN mkdir -p /var/run/sshd
@@ -57,10 +76,27 @@ RUN set -eux; \
   # Make sure ubuntu user can use /opt/volta
   chown -R ubuntu:ubuntu "$VOLTA_HOME"
 
-# Install Codex CLI using Volta-managed npm
+# -----------------------------------------
+# Global npm tooling
+# -----------------------------------------
+# Install Codex CLI just to have it using Volta-managed npm
 RUN npm install -g @openai/codex
 
-# install @pi
+# pi for the grading-agent
+RUN npm install -g @mariozechner/pi-coding-agent
+
+# Useful JS/TS formatting helpers that agents often benefit from
+RUN npm install -g \
+    prettier \
+    npm-check-updates
+
+# -----------------------------------------
+# Python agent / CLI helpers
+# -----------------------------------------
+RUN python3 -m pip install --break-system-packages --no-cache-dir \
+    uv \
+    pre-commit \
+    shfmt-py
 
 EXPOSE 22
 

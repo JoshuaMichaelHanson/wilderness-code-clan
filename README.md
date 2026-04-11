@@ -1,38 +1,73 @@
-# Joshua M. Hanson's Personal Blog
+# Joshua M. Hanson Personal Blog
 
-Welcome to my personal blog! Here you'll find content about computer programming, family trips, camping, the outdoors, and more.
+Personal blog built on a customized Tailwind UI + Next.js template. The current V1 goal is to ship a site that feels lived-in: believable archive depth, real project/history details, and safe/repeatable publishing workflows for future article and photo drops.
 
-## Getting started
+## Stack
 
-To get started with this template, first install the npm dependencies:
+- Next.js App Router
+- TypeScript
+- MDX route-based articles
+- Tailwind CSS v4
+- npm with Volta-pinned Node `22.12.0` and npm `10.9.0`
+
+## Local Development
 
 ```bash
-npm install
+npm ci
 ```
 
-Next, create a `.env.local` file in the root of your project and set the `NEXT_PUBLIC_SITE_URL` variable to your site's public URL:
+Create `.env.local`:
 
-```
-NEXT_PUBLIC_SITE_URL=https://example.com
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
 ```
 
-Next, run the development server:
+Run the app:
 
 ```bash
 npm run dev
 ```
 
-Finally, open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
+Validation commands:
 
-## Customizing
+```bash
+npm run build
+npm run lint
+```
 
-You can start editing this template by modifying the files in the `/src` folder. The site will auto-update as you edit these files.
+## Content Model
 
-## Learn more
+- Static pages live in `src/app/*/page.tsx`.
+- Long-form posts live in `src/app/articles/<slug>/page.mdx`.
+- Each article exports an `article` object with `title`, `description`, `author`, and `date`.
+- Article aggregation happens in `src/lib/articles.ts`.
+- RSS generation lives in `src/app/feed.xml/route.ts` and depends on `NEXT_PUBLIC_SITE_URL`.
+- Local images are stored under `src/images/`.
 
-To learn more about the technologies used in this site template, see the following resources:
+## Current Status
 
-- [Tailwind CSS](https://tailwindcss.com/docs) - the official Tailwind CSS documentation
-- [Next.js](https://nextjs.org/docs) - the official Next.js documentation
-- [Headless UI](https://headlessui.dev) - the official Headless UI documentation
-- [MDX](https://mdxjs.com) - the MDX documentation
+- Projects page has already been rewritten with real repositories and links.
+- Article archive has been replaced with 10 personal placeholder posts.
+- Remaining template-heavy pages are `uses`, `speaking` (used as Travel), and the intro copy on `articles`.
+- Placeholder links still exist on Home/About and throughout `speaking`.
+- RSS description is still generic and needs a site-authentic replacement.
+
+## Repo Docs
+
+- `AGENTS.md`: primary handoff + workflow instructions for future agents
+- `BACKLOG.md`: prioritized V1 work queue
+- `CURRENT_STATE.md`: concise snapshot of the codebase
+- `CONTENT_PLAN.md`: voice, themes, and archive direction
+- `IMAGE_PIPELINE.md`: image ingestion conventions
+- `SECURITY.md`: security verification log and dependency posture
+
+## Environment Notes
+
+- This repo may open with a dirty working tree. Do not revert unrelated changes.
+- In some container sessions, Git commands fail until you run:
+
+```bash
+git config --global --add safe.directory /workspace
+```
+
+- Container/devbox notes live in `local-codex-docker/`. Recent Docker run updates adding `--security-opt seccomp=unconfined` and `--security-opt apparmor=unconfined` appear to restore Codex read/write behavior inside `/workspace`.

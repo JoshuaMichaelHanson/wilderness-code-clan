@@ -28,5 +28,13 @@
 - Placeholder links are still present in Home/About social buttons, Home resume CTA (`Download CV`), and `speaking` page entries.
 - Projects page rewrite completed using README-driven copy for real repos and custom SVG logos; remaining `P0` cleanup scope is now `speaking`/Travel, `uses`, and `articles` intro copy.
 
+## Round Notes (2026-04-11)
+- Repo/docs exploration pass completed to refresh agent handoff quality.
+- Confirmed Docker/container workaround restored `/workspace` read/write access.
+- Confirmed Git still needs `safe.directory` configured in some sessions before `git status` and diff commands work.
+- Replaced `src/app/uses/page.tsx` template content with owner-provided real data covering workstation, gaming rig, personal laptop, development tools, rides, and other equipment.
+- Validation after the `uses` page rewrite: `npm run lint` passed; `npm run build` passed.
+- Remaining `P0` primary-page cleanup scope is now centered on `src/app/speaking/page.tsx` and `src/app/articles/page.tsx` intro copy.
+
 ## Decision Needed
 - None currently.

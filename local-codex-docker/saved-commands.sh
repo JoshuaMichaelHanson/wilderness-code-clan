@@ -1,19 +1,21 @@
 # build (ONE TIME OR WHEN CHANGE - DONE)
-docker build -t devbox-codex:latest .
+docker build -t devbox-codex:v2 .
 
 # FIRST TIME
 docker volume create devhome-wilderness-blog
 
 # run (FIRST TIME / WHEN CLOSED / CHANGED)
 docker run -d --name devbox-wilderness-blog `
+  --security-opt seccomp=unconfined `
+  --security-opt apparmor=unconfined `
   -p 3333:22 `
   -p 0.0.0.0:3000:3000 `
   -e NODE_OPTIONS=--dns-result-order=ipv4first `
   --add-host=host.docker.internal:host-gateway `
-  -e SNOWSLEUTH_LLM_BASE_URL=http://host.docker.internal:1234 `
+  -e LOCAL_LLM_BASE_URL=http://host.docker.internal:1234 `
   -v ${PWD}:/workspace `
   -v devhome-wilderness-blog:/home/ubuntu `
-  devbox-codex:latest
+  devbox-codex:v2
 
 
 # powershell

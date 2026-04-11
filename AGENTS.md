@@ -17,8 +17,17 @@ Ship a production-ready V1 that feels lived-in: real-feeling placeholder stories
 7. Lint: `npm run lint`
 
 Notes:
-- Docker workflow exists in `docker/` for remote dev.
+- Container/devbox setup notes currently live in `local-codex-docker/` (not `docker/`).
 - This repo currently has a dirty working tree; do not auto-revert unrelated changes.
+
+## Environment Quirks
+- In some Docker/devbox sessions, Git will fail with `detected dubious ownership in repository at '/workspace'` until you run:
+  `git config --global --add safe.directory /workspace`
+- Recent Docker run command updates added:
+  `--security-opt seccomp=unconfined`
+  `--security-opt apparmor=unconfined`
+  This appears to restore Codex read/write behavior inside `/workspace`.
+- Saved container/bootstrap commands are in `local-codex-docker/saved-commands.sh`.
 
 ## Key Directories
 - `src/app/` App Router routes and page-level content.
@@ -26,7 +35,7 @@ Notes:
 - `src/components/` Shared UI primitives/layout.
 - `src/lib/articles.ts` Article discovery (`fast-glob`) and metadata aggregation.
 - `src/images/` Locally bundled images (photos, logos, avatars).
-- `docker/` Optional containerized dev setup.
+- `local-codex-docker/` Optional containerized dev setup and runbook.
 
 ## Conventions
 - TypeScript + strict mode.
@@ -51,6 +60,7 @@ Notes:
 - Newsletter form posts to static thank-you page only (no actual subscription backend).
 - RSS feed description is still template copy (`"Your blog description"`).
 - Security audit tooling is no longer network-blocked, but remaining moderate/low findings still need triage.
+- Current likely next content task: replace `src/app/uses/page.tsx` template entries with the owner’s real hardware/software list once provided.
 
 ## Security Checklist
 Run these before production deploy and record results in `SECURITY.md`:
