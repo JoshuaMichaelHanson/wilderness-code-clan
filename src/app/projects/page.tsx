@@ -1,49 +1,69 @@
 import { type Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import logoAnimaginary from '@/images/logos/animaginary.svg'
-import logoCosmos from '@/images/logos/cosmos.svg'
-import logoHelioStream from '@/images/logos/helio-stream.svg'
-import logoOpenShuttle from '@/images/logos/open-shuttle.svg'
-import logoPlanetaria from '@/images/logos/planetaria.svg'
+import logoExpressCorsProxy from '@/images/logos/express-cors-proxy.svg'
+import logoMiniGrep from '@/images/logos/mini-grep.svg'
+import logoNationalParks from '@/images/logos/national-parks.svg'
+import logoRustyZipper from '@/images/logos/rusty-zipper.svg'
+import logoWildernessWinterWeather from '@/images/logos/wilderness-winter-weather.svg'
 
 const projects = [
   {
-    name: 'Planetaria',
+    name: 'Rusty Zipper',
     description:
-      'Creating technology to empower civilians to explore space on their own terms.',
-    link: { href: 'http://planetaria.tech', label: 'planetaria.tech' },
-    logo: logoPlanetaria,
+      'Rust CLI + TUI archive tool for zipping and unzipping across zip, tar, tar.gz, tgz, and 7z workflows.',
+    link: {
+      href: 'https://github.com/JoshuaMichaelHanson/rusty-zipper-v1',
+      label: 'github.com',
+    },
+    logo: logoRustyZipper,
   },
   {
-    name: 'Animaginary',
+    name: 'Express CORS Proxy',
     description:
-      'High performance web animation library, hand-written in optimized WASM.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoAnimaginary,
+      'Secure Node/Express CORS proxy with API-key auth, rate limiting, dynamic routing, and full test coverage.',
+    link: {
+      href: 'https://github.com/JoshuaMichaelHanson/express-cors-proxy',
+      label: 'github.com',
+    },
+    logo: logoExpressCorsProxy,
   },
   {
-    name: 'HelioStream',
+    name: 'Wilderness Winter Weather',
     description:
-      'Real-time video streaming library, optimized for interstellar transmission.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoHelioStream,
+      'Mobile-first winter forecast PWA with Open-Meteo data, Beaufort wind visuals, and offline caching support.',
+    link: {
+      href: 'https://weather.wilderness-code-clan.com/',
+      label: 'Live Site',
+    },
+    secondaryLink: {
+      href: 'https://github.com/JoshuaMichaelHanson/wilderness-winter-weather',
+      label: 'GitHub',
+    },
+    logo: logoWildernessWinterWeather,
   },
   {
-    name: 'cosmOS',
+    name: 'Mini Grep',
     description:
-      'The operating system that powers our Planetaria space shuttles.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoCosmos,
+      'Rust command-line text search utility with case-sensitive and case-insensitive modes for fast file scanning.',
+    link: {
+      href: 'https://github.com/JoshuaMichaelHanson/mini-grep',
+      label: 'github.com',
+    },
+    logo: logoMiniGrep,
   },
   {
-    name: 'OpenShuttle',
+    name: 'National Parks',
     description:
-      'The schematics for the first rocket I designed that successfully made it to orbit.',
-    link: { href: '#', label: 'github.com' },
-    logo: logoOpenShuttle,
+      'React 19 + Vite app that explores park data from the NPS API and maps a path toward richer park trip planning.',
+    link: {
+      href: 'https://github.com/JoshuaMichaelHanson/national-parks',
+      label: 'github.com',
+    },
+    logo: logoNationalParks,
   },
 ]
 
@@ -60,14 +80,14 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Things I’ve made trying to put my dent in the universe.',
+  description: "Things I've been working on when the outdoors is not cooperating.",
 }
 
 export default function Projects() {
   return (
     <SimpleLayout
-      title="Things I’ve made trying to put my dent in the universe."
-      intro="I’ve worked on tons of little projects over the years but these are the ones that I’m most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas for how it can be improved."
+      title="Things I've been working on when the outdoors is not cooperating."
+      intro="Over the years I have lost more code than most people will ever write. GitHub has allowed us all to preserve our efforts and here are some of mine. Feel free to clone or make a PR to make any of these projects better."
     >
       <ul
         role="list"
@@ -84,12 +104,45 @@ export default function Projects() {
               />
             </div>
             <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
-              <Card.Link href={project.link.href}>{project.name}</Card.Link>
+              <Card.Link
+                href={project.link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.name}
+              </Card.Link>
             </h2>
             <Card.Description>{project.description}</Card.Description>
             <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
               <LinkIcon className="h-6 w-6 flex-none" />
-              <span className="ml-2">{project.link.label}</span>
+              <span className="ml-2 flex items-center">
+                <Link
+                  href={project.link.href}
+                  className="transition hover:text-teal-500"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {project.link.label}
+                </Link>
+                {'secondaryLink' in project && project.secondaryLink ? (
+                  <>
+                    <span
+                      className="mx-2 text-zinc-300 dark:text-zinc-500"
+                      aria-hidden="true"
+                    >
+                      ·
+                    </span>
+                    <Link
+                      href={project.secondaryLink.href}
+                      className="transition hover:text-teal-500"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {project.secondaryLink.label}
+                    </Link>
+                  </>
+                ) : null}
+              </span>
             </p>
           </Card>
         ))}

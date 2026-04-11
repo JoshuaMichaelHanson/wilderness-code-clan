@@ -50,6 +50,11 @@ ssh -p 3333 ubuntu@localhost
 # asks how you want it to behave when you first login
 codex
 
+# this is new in version v0.104.0
+# ⚠ `on-failure` approval policy is deprecated and will be removed in a future release. Use `on-request` for interactive
+#   approvals or `never` for non-interactive runs.
+codex --sandbox workspace-write -a never --search
+
 # use the most
 # explicit - can write without asking - ask on failure - search internet
 codex --sandbox workspace-write -a on-failure --search

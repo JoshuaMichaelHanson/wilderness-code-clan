@@ -50,7 +50,7 @@ RUN set -eux; \
   chmod 0644 /etc/profile.d/volta.sh; \
   # Install the default Node version (and npm comes with it)
   volta install "node@${NODE_VERSION}"; \
-  volta pin "node@${NODE_VERSION}"; \
+  # volta pin "node@${NODE_VERSION}"; \
   # Optional: pin npm too
   # volta install "npm@${NPM_VERSION}"; \
   # volta pin "npm@${NPM_VERSION}"; \
@@ -59,6 +59,8 @@ RUN set -eux; \
 
 # Install Codex CLI using Volta-managed npm
 RUN npm install -g @openai/codex
+
+# install @pi
 
 EXPOSE 22
 

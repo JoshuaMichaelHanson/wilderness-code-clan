@@ -14,12 +14,15 @@
 
 ## Template/Filler Status
 - Heavy template remnants in:
-  - `src/app/projects/page.tsx`
   - `src/app/speaking/page.tsx` (used as Travel)
   - `src/app/uses/page.tsx`
   - `src/app/articles/page.tsx` intro text
-  - all current MDX posts
-- Placeholder links still present (`href="#"`) in multiple pages.
+- `src/app/projects/page.tsx` now uses real project data and links from personal GitHub repos, with custom local SVG logos.
+- MDX archive now contains 10 personal placeholder posts (no longer template aerospace copy).
+- Placeholder links still present (`href="#"`) in multiple pages:
+  - `src/app/speaking/page.tsx`
+  - `src/app/page.tsx` (social + `Download CV`)
+  - `src/app/about/page.tsx` (social)
 - RSS description is still generic (`"Your blog description"`).
 
 ## Build + Ops Assumptions
@@ -28,6 +31,6 @@
 - Requires `NEXT_PUBLIC_SITE_URL` for RSS generation and metadata alternate feed link.
 
 ## Known Risks
-- Likely build break: `src/app/about/page.tsx` imports missing `@/images/portrait.jpg`.
-- Security audit not yet complete due npm registry DNS/network failure in this environment.
-- Social and newsletter flows are partially placeholder.
+- Primary static pages still read as template content and hurt launch credibility.
+- Security audit still has unresolved moderate/low findings and needs formal triage/risk acceptance.
+- Social/newsletter flows are partially placeholder; RSS description is still template copy.

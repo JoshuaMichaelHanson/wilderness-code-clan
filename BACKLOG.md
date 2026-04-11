@@ -13,13 +13,20 @@
 - [x] `P0` Fix build blocker in `src/app/about/page.tsx` (remove bad `portrait.jpg` import) and verify `npm run build`.
 - [x] `P0` Replace all template MDX posts with authentic placeholder stories (minimum 10 believable archive posts).
 - [ ] `P0` Replace template-heavy primary pages (`projects`, `speaking`/travel, `uses`, `articles` intro copy).
-- [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states.
+- [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states (currently in `speaking`, Home, and About).
 - [ ] `P1` Triage and document remaining moderate/low `npm audit` findings (no current high/critical).
 - [ ] `P1` Add baseline SEO/social metadata (`openGraph`, `twitter`, canonical/metadataBase) across key pages.
+- [ ] `P1` Replace RSS template metadata (`"Your blog description"`) with site-authentic copy and keep metadata consistent across feed/pages.
 - [ ] `P1` Build image ingestion pipeline scripts/process for large personal archive import.
 - [ ] `P1` Add consistent article taxonomy strategy (categories/tags if adopted) and archive navigation.
 - [ ] `P2` Replace newsletter placeholder flow with real provider or clearly mark as non-functional.
 - [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
+
+## Round Notes (2026-02-22)
+- Source audit confirmed the next highest-priority unblocked item was `P0` primary-page cleanup (`projects`, `speaking`, `uses`, `articles` intro copy).
+- `P0` MDX archive replacement appears complete with 10 route-based article files under `src/app/articles/*/page.mdx`.
+- Placeholder links are still present in Home/About social buttons, Home resume CTA (`Download CV`), and `speaking` page entries.
+- Projects page rewrite completed using README-driven copy for real repos and custom SVG logos; remaining `P0` cleanup scope is now `speaking`/Travel, `uses`, and `articles` intro copy.
 
 ## Decision Needed
 - None currently.
