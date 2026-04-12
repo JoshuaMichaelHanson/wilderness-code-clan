@@ -1,0 +1,44 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+
+export const article = {
+  author: 'Joshua M. Hanson',
+  date: '2026-02-10',
+  title: 'Programming with Codex: February Iteration',
+  description:
+    'This month I used Codex to run tighter engineering loops: scoped backlog rounds, docs updates, and production-style validation at each step.',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+This month I started using Codex in a more structured way. Instead of asking for broad suggestions, I gave it one backlog item at a time and required code, validation, and docs updates before moving on.
+
+That shift changed everything.
+
+## What worked best
+
+- Tight scope per round: one task, done end-to-end.
+- Required evidence: lint/build/audit output captured in docs.
+- No fake progress: unfinished work stayed unchecked in backlog.
+- Keep context local: work from repo notes, not memory.
+
+## Where Codex helped most
+
+Codex is strongest when the request is concrete and measurable. "Fix this build blocker" and "replace these 10 template posts" are great prompts. "Make this better" is not.
+
+I also learned to provide exact constraints up front: toolchain versions, project conventions, and what not to touch in a dirty working tree.
+
+```bash
+npm run lint
+npm run build
+```
+
+## Bottom line
+
+Codex did not replace engineering judgment. It accelerated execution once the judgment was already there.
+
+For my workflow, that is exactly what I wanted: faster delivery without lowering the bar.

@@ -1,0 +1,33 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import fishPhoto from '@/images/cabin-jim-july-2025/josh-and-jim-hold-fish-walleye.JPEG'
+import lurePhoto from '@/images/cabin-jim-july-2025/walleye-slayer-lure.JPEG'
+import sunsetPhoto from '@/images/cabin-jim-july-2025/sunset-lake-pelican-1.JPEG'
+
+export const article = {
+  author: 'Joshua M. Hanson',
+  date: '2025-07-22',
+  title: 'Cabin July Session: Fishing with Jim',
+  description:
+    'Another July cabin run, this time focused on evening walleye windows, good tackle decisions, and clean sunsets over Pelican Lake.',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+A second July trip, a different crew, same lake. Fishing with Jim is always a good reminder that details matter.
+
+<Image src={fishPhoto} alt="Josh and Jim holding walleye at the cabin" />
+
+We spent most of the day scouting structure and waiting for the low-light bite. Once the water calmed down, the fish finally turned on.
+
+<Image src={lurePhoto} alt="Favorite lure from July fishing trip" />
+
+Some trips are about numbers. This one was about timing and process. We made a few adjustments, worked slower, and started getting cleaner hookups.
+
+<Image src={sunsetPhoto} alt="Sunset on Pelican Lake" />
+
+By the time the sun dropped, we had enough fish stories to carry us to the next trip.

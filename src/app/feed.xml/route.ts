@@ -16,7 +16,8 @@ export async function GET(req: Request) {
 
   let feed = new Feed({
     title: author.name,
-    description: 'Your blog description',
+    description:
+      'Notes from life in code, family trips, outdoor weekends, side projects, and the other things worth writing down.',
     author,
     id: siteUrl,
     link: siteUrl,

@@ -1,7 +1,8 @@
+import { type Metadata } from 'next'
+
 import { Card } from '@/components/Card'
 import { Section } from '@/components/Section'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import {Metadata} from "next";
 
 function ToolsSection({
   children,
@@ -18,18 +19,14 @@ function ToolsSection({
 
 function Tool({
   title,
-  href,
   children,
 }: {
   title: string
-  href?: string
   children: React.ReactNode
 }) {
   return (
     <Card as="li">
-      <Card.Title as="h3" href={href}>
-        {title}
-      </Card.Title>
+      <Card.Title as="h3">{title}</Card.Title>
       <Card.Description>{children}</Card.Description>
     </Card>
   )
@@ -37,85 +34,151 @@ function Tool({
 
 export const metadata: Metadata = {
   title: 'Uses',
-  description: 'Software I use, gadgets I love, and other things I recommend.',
+  description:
+    'The hardware, software, rides, and garage gear I use for coding, gaming, and getting outside.',
 }
 
 export default function Uses() {
   return (
     <SimpleLayout
-      title="Software I use, gadgets I love, and other things I recommend."
-      intro="I get asked a lot about the things I use to build software, stay productive, or buy to fool myself into thinking I’m being productive when I’m really just procrastinating. Here’s a big list of all of my favorite stuff."
+      title="The hardware, software, rides, and gear I actually use."
+      intro="This is the real setup behind the site. Some of it earns its keep every day, some of it is for side projects and gaming, and some of it just makes life outside a little better."
     >
       <div className="space-y-20">
         <ToolsSection title="Workstation">
-          <Tool title="16” MacBook Pro, M1 Max, 64GB RAM (2021)">
-            I was using an Intel-based 16” MacBook Pro prior to this and the
-            difference is night and day. I’ve never heard the fans turn on a
-            single time, even under the incredibly heavy loads I put it through
-            with our various launch simulations.
+          <Tool title='MacBook M4 Pro 14" with 48 GB RAM'>
+            My main machine for day-to-day development work. It handles the
+            normal mix of coding, browser tabs, terminals, and local tooling
+            without becoming the bottleneck.
           </Tool>
-          <Tool title="Apple Pro Display XDR (Standard Glass)">
-            The only display on the market if you want something HiDPI and
-            bigger than 27”. When you’re working at planetary scale, every pixel
-            you can get counts.
+          <Tool title="UHK split keyboard">
+            I spend too many hours typing to ignore ergonomics. A split layout
+            makes long sessions a lot easier on the shoulders and wrists.
           </Tool>
-          <Tool title="IBM Model M SSK Industrial Keyboard">
-            They don’t make keyboards the way they used to. I buy these any time
-            I see them go up for sale and keep them in storage in case I need
-            parts or need to retire my main.
-          </Tool>
-          <Tool title="Apple Magic Trackpad">
-            Something about all the gestures makes me feel like a wizard with
-            special powers. I really like feeling like a wizard with special
-            powers.
-          </Tool>
-          <Tool title="Herman Miller Aeron Chair">
-            If I’m going to slouch in the worst ergonomic position imaginable
-            all day, I might as well do it in an expensive chair.
+          <Tool title="Dual BenQ 23-inch displays">
+            Two external displays are enough for code, logs, docs, and a
+            browser without turning the desk into a command center.
           </Tool>
         </ToolsSection>
+
+        <ToolsSection title="Gaming rig">
+          <Tool title="CyberPower tower with 2 TB storage">
+            The Windows box is for gaming, testing, and the occasional project
+            that benefits from having another environment available.
+          </Tool>
+          <Tool title="Intel Core i5-14400F and 64 GB RAM">
+            More than enough for the way I use it. It stays responsive whether
+            I am gaming, multitasking, or running extra tools alongside
+            everything else.
+          </Tool>
+          <Tool title="NVIDIA GeForce RTX 4060">
+            Handles the modern gaming workload just fine and gives me a solid
+            dedicated GPU when I want one.
+          </Tool>
+          <Tool title='34-inch curved display with gaming mouse and keyboard'>
+            This setup is built for comfort and screen space. It works well for
+            both games and the kind of late-night tinkering that starts as
+            “just checking something.”
+          </Tool>
+        </ToolsSection>
+
+        <ToolsSection title="Personal laptop">
+          <Tool title="Framework laptop">
+            My portable non-work machine. I like having a laptop that feels
+            repairable, flexible, and more under my control than the usual
+            sealed-box alternative.
+          </Tool>
+        </ToolsSection>
+
+        <ToolsSection title="Fun boxes">
+          <Tool title="Raspberry Pi RetroPie box">
+            A small nostalgia machine for Nintendo, Sega, and MAME. It is one
+            of the more fun ways to keep old games easy to revisit.
+          </Tool>
+          <Tool title='Raspberry Pi with a mounted 7-inch display'>
+            Handy for experimenting with compact setups, small dashboards, and
+            whatever random idea sounds interesting that week.
+          </Tool>
+          <Tool title="Xbox Series S">
+            The easy answer when I want to sit down, turn something on, and be
+            playing in a minute.
+          </Tool>
+          <Tool title="Nintendo Switch">
+            Still the best fit for casual gaming, family play, and taking
+            something portable on trips.
+          </Tool>
+        </ToolsSection>
+
         <ToolsSection title="Development tools">
-          <Tool title="Sublime Text 4">
-            I don’t care if it’s missing all of the fancy IDE features everyone
-            else relies on, Sublime Text is still the best text editor ever
-            made.
+          <Tool title="VS Code">
+            Usually the fastest path from idea to working code. It is hard to
+            beat for day-to-day momentum.
           </Tool>
-          <Tool title="iTerm2">
-            I’m honestly not even sure what features I get with this that aren’t
-            just part of the macOS Terminal but it’s what I use.
+          <Tool title="Sublime Text">
+            Still great when I want something fast, lightweight, and out of the
+            way.
           </Tool>
-          <Tool title="TablePlus">
-            Great software for working with databases. Has saved me from
-            building about a thousand admin interfaces for my various projects
-            over the years.
+          <Tool title="IntelliJ">
+            My heavier-duty option when I want stronger project indexing,
+            refactoring support, and a more full-featured IDE workflow.
+          </Tool>
+          <Tool title="VisiCalc">
+            For the times when a spreadsheet is still the quickest way to think
+            through a problem before writing code around it.
+          </Tool>
+          <Tool title="Codex Agent">
+            Part coding assistant, part accelerant. Best used with clear scope
+            and a human still paying attention.
+          </Tool>
+          <Tool title="Claude Agent">
+            Useful when I want another model to pressure-test ideas, summarize
+            options, or take a different pass at a problem.
+          </Tool>
+          <Tool title="Pi Coding Agent">
+            Another helpful tool in the rotation for coding tasks and
+            experimentation.
+          </Tool>
+          <Tool title="DBeaver">
+            My default choice when I need to inspect data, run queries, or work
+            with a database without building throwaway admin screens.
           </Tool>
         </ToolsSection>
-        <ToolsSection title="Design">
-          <Tool title="Figma">
-            We started using Figma as just a design tool but now it’s become our
-            virtual whiteboard for the entire company. Never would have expected
-            the collaboration features to be the real hook.
+
+        <ToolsSection title="Rides">
+          <Tool title="1977 CJ with a 304 and 3-speed">
+            Old-school, mechanical, and fun for exactly the reasons modern
+            vehicles are not.
+          </Tool>
+          <Tool title="1963 1/2 Ford Falcon inline-6">
+            A long-running personal project and a nice reminder that not every
+            machine in my life needs to be new to be worth keeping around.
+          </Tool>
+          <Tool title="2012 VW Touareg">
+            The practical one. It handles the real-world hauling, weather, and
+            travel duties.
+          </Tool>
+          <Tool title="KHS e-bike">
+            One of my favorite ways to clear my head and get outside without
+            needing an all-day plan.
+          </Tool>
+          <Tool title="XR Onewheel">
+            Equal parts transport, fun, and a good way to sneak a little reset
+            into the day.
           </Tool>
         </ToolsSection>
-        <ToolsSection title="Productivity">
-          <Tool title="Alfred">
-            It’s not the newest kid on the block but it’s still the fastest. The
-            Sublime Text of the application launcher world.
+
+        <ToolsSection title="Other equipment">
+          <Tool title="EGO mower, weed wacker, and leaf blower">
+            Battery-powered yard gear that keeps the maintenance side of life
+            moving without a lot of extra hassle.
           </Tool>
-          <Tool title="Reflect">
-            Using a daily notes system instead of trying to keep things
-            organized by topics has been super powerful for me. And with
-            Reflect, it’s still easy for me to keep all of that stuff
-            discoverable by topic even though all of my writing happens in the
-            daily note.
+          <Tool title="Snowblower">
+            A requirement, not a luxury, when winter decides to stop being
+            polite.
           </Tool>
-          <Tool title="SavvyCal">
-            Great tool for scheduling meetings while protecting my calendar and
-            making sure I still have lots of time for deep work during the week.
-          </Tool>
-          <Tool title="Focus">
-            Simple tool for blocking distracting websites when I need to just do
-            the work and get some momentum going.
+          <Tool title="Dr Trimmer brush mower">
+            Useful for the rougher cleanup jobs that normal lawn equipment is
+            not built to handle well.
           </Tool>
         </ToolsSection>
       </div>

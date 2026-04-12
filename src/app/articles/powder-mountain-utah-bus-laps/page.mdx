@@ -1,0 +1,33 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import liftPhoto from '@/images/utah-2025/josh-and-ryan-on-ski-lift.JPEG'
+import busPhoto from '@/images/utah-2025/pow-mow-snow-bus.JPEG'
+import hillView from '@/images/utah-2025/view-of-ski-hill-from-lift.JPEG'
+
+export const article = {
+  author: 'Joshua M. Hanson',
+  date: '2025-02-16',
+  title: 'Powder Mountain, Utah: Bus Laps and Long Lines',
+  description:
+    'One year ago at Powder Mountain, we traded speed for exploration and stacked a full day of bus laps, traverses, and wide-open Utah turns.',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+Powder Mountain rides different than most resorts. It feels spread out on purpose, like the mountain is asking you to slow down and explore.
+
+<Image src={liftPhoto} alt="Josh and Ryan on the ski lift at Powder Mountain" />
+
+Our rhythm for the day was simple: bus, lift, traverse, repeat. It sounds inefficient on paper, but on snow it works. Every extra transfer bought us room to ride and time away from the busiest zones.
+
+<Image src={busPhoto} alt="Snow bus at Powder Mountain" />
+
+The snow stayed soft in sheltered pockets and we found enough fresh lines to keep energy high all day. Not every run was perfect, but the terrain kept changing and that made each lap feel new.
+
+<Image src={hillView} alt="View from lift over Powder Mountain terrain" />
+
+One year later, I still think about how much fun that mountain is when you stop trying to optimize every minute and just ride what is in front of you.
