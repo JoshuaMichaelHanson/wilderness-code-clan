@@ -1,9 +1,9 @@
 # SECURITY
 
 ## Last Updated
-- Date: 2026-02-22
-- Scope: dependency posture, Next.js version review, obvious app misconfig checks, and documentation sync.
-- Last command-based verification run: 2026-02-06 (no new security commands were executed on 2026-02-22).
+- Date: 2026-04-12
+- Scope: dependency posture, Next.js version review, obvious app misconfig checks, documentation sync, and Next.js patch upgrade tracking.
+- Last command-based verification run by Codex in this session: 2026-04-12 (`npm ls next @next/mdx eslint-config-next --depth=0`).
 
 ## Verification Evidence (Round 2)
 - Timestamp (UTC): 2026-02-06 06:54:40Z
@@ -86,10 +86,38 @@
 - Result: `SECURITY.md`, `BACKLOG.md`, and `CURRENT_STATE.md` aligned with current known risk posture.
 - Key output summary: dependency status remains the same as Round 5 evidence (`0 high`, `0 critical`, unresolved moderate/low findings pending triage).
 
+## Verification Evidence (Round 7 - Next.js Patch Upgrade)
+- Timestamp (UTC): 2026-04-12
+- Command: user completed local dependency upgrade outside this Codex session
+- Result: version bump applied successfully in repo files
+- Key output summary: `package.json` now declares `next@^15.5.15`, `@next/mdx@^15.5.15`, and `eslint-config-next@^15.5.15`.
+- Command: `npm ls next @next/mdx eslint-config-next --depth=0`
+- Result: passed
+- Key output:
+  - `next@15.5.15`
+  - `@next/mdx@15.5.15`
+  - `eslint-config-next@15.5.15`
+- Command: `npm run lint`
+- Result: passed (user-confirmed local run after upgrade)
+- Command: `npm run build`
+- Result: passed (user-confirmed local run after upgrade)
+- Command: `NPM_CONFIG_CACHE=/tmp/.npm npm audit --package-lock-only --json`
+- Result: failed
+- Key output: `request to https://registry.npmjs.org/-/npm/v1/security/audits/quick failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org`
+- Log path: `/tmp/.npm/_logs/2026-04-12T20_06_38_095Z-debug-0.log`
+
+## Verification Evidence (Round 8 - Successful Post-Upgrade Audit)
+- Timestamp (UTC): 2026-04-12
+- Command: `npm audit --package-lock-only --json`
+- Result: completed with findings (user-confirmed local run)
+- Key output summary: total `14` vulnerabilities (`8 moderate`, `6 high`, `0 critical`, `0 low`).
+- Notable detail: `next` does not appear in the current audit findings after the upgrade to `15.5.15`.
+- Current findings include packages such as `undici`, `serialize-javascript`, `terser-webpack-plugin`, `minimatch`, `flatted`, `webpack`, `ajv`, `js-yaml`, `mdast-util-to-hast`, and the `@mapbox/rehype-prism` / `refractor` / `prismjs` chain.
+
 ## What Was Verified
 - Runtime versions are now aligned with repo Volta pins: Node `22.12.0`, npm `10.9.0`.
 - Dependency installation, audit, build, and lint commands were all executed in this environment.
-- Current resolved Next.js version (`15.5.12`) and current registry latest (`16.1.6`) were checked.
+- Current resolved Next.js version is now `15.5.15`.
 - Tailwind dependency chain now resolves to `@tailwindcss/postcss@4.1.18` and `@tailwindcss/oxide@4.1.18`.
 - Existing baseline response hardening in `next.config.mjs` remains in place.
 
@@ -108,15 +136,25 @@
 - Upgraded `@tailwindcss/postcss` from `4.1.11` to `4.1.18` and `tailwindcss` from `4.1.11` to `4.1.18`.
 - Follow-up lockfile audit no longer reports high vulnerabilities for `tar`, `@tailwindcss/oxide`, or `@tailwindcss/postcss`.
 
-### 4. Round 2 network blocker is resolved (Info)
-- Previous DNS failures (`EAI_AGAIN` for `registry.npmjs.org`) are no longer blocking npm operations.
-- Install, audit, build, and lint now run successfully in this environment (audit still exits non-zero due findings).
+### 4. Next.js patched forward again after new CVE reports (High, fixed)
+- Upgraded `next`, `@next/mdx`, and `eslint-config-next` from `15.5.12` to `15.5.15`.
+- This was done to move the app onto a newer patched `15.5.x` release after additional Next.js CVEs were flagged by local tooling.
+- Version bump is verified in both `package.json` and installed dependency resolution.
 
-### 5. Next.js hardening gaps before Round 1 (Medium, fixed)
+### 5. Remaining audit findings are no longer in Next.js itself (Medium)
+- Successful audit output on 2026-04-12 reports `14` remaining vulnerabilities total: `8 moderate`, `6 high`, `0 critical`.
+- `next` does not appear in the findings after the upgrade to `15.5.15`.
+- The current findings are concentrated in transitive packages including `undici`, `serialize-javascript`, `terser-webpack-plugin`, `minimatch`, `flatted`, `webpack`, `ajv`, `js-yaml`, `mdast-util-to-hast`, and the `@mapbox/rehype-prism` chain.
+
+### 6. Registry/DNS stability is still inconsistent (Info)
+- Previous DNS failures (`EAI_AGAIN` for `registry.npmjs.org`) were resolved long enough for installs and upgrades, but audit is still intermittently failing in this environment.
+- Current state: install/upgrade activity has worked, `lint` and `build` have worked, but `npm audit --package-lock-only --json` failed again on 2026-04-12 due DNS resolution failure.
+
+### 7. Next.js hardening gaps before Round 1 (Medium, fixed)
 - `x-powered-by` header was enabled by default.
 - No baseline security headers configured in `next.config.mjs`.
 
-### 6. Secret scanning (Low)
+### 8. Secret scanning (Low)
 - Ran pattern scan with `rg` for common secret tokens; no obvious credentials found in tracked source files.
 - `.env.example` only contains `NEXT_PUBLIC_SITE_URL` placeholder.
 
@@ -129,17 +167,19 @@
   - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 - Re-ran security npm command sequence in a network-enabled environment and recorded outcomes.
 - Upgraded `next`, `@next/mdx`, and `eslint-config-next` to `15.5.12` to remove known critical Next.js advisories from the audit report.
+- Upgraded `next`, `@next/mdx`, and `eslint-config-next` again to `15.5.15` after additional Next.js CVEs were reported by local tooling.
 - Upgraded `@tailwindcss/postcss` and `tailwindcss` to `4.1.18` to clear the remaining high advisory chain from `tar`/`oxide`.
 
 ## Next Actions Required
-1. Triage the remaining moderate/low `npm audit` items and document risk acceptance or deferred remediation.
-2. Re-run `npm audit --package-lock-only --json` after any additional dependency updates and record delta.
+1. Triage the remaining `14` audit findings and document which are runtime-relevant versus dev/build-only transitive issues.
+2. Prioritize remediation or risk acceptance for the current `6 high` findings, especially `undici`, `serialize-javascript`, `terser-webpack-plugin`, `minimatch`, and `flatted`.
 3. Execute the secret scan command again as final pre-release evidence:
    - `rg -n "(API_KEY|SECRET|TOKEN|PASSWORD|PRIVATE_KEY|BEGIN RSA|BEGIN OPENSSH|AKIA)" -g'!*package-lock.json' .`
 4. Verify security headers from `next.config.mjs` in production HTTP responses.
 5. Confirm `NEXT_PUBLIC_SITE_URL` is set to canonical HTTPS domain in deploy environment.
 
 ## Next.js Version Notes
-- Declared range: `^15.5.12` in `package.json`.
-- Lockfile currently resolves `next` to `15.5.12` (`npm ls next --depth=0`).
-- npm registry latest is `16.1.6` as of 2026-02-06 (`NPM_CONFIG_CACHE=/tmp/.npm npm view next version`).
+- Declared range: `^15.5.15` in `package.json`.
+- Installed resolution currently reports `next@15.5.15` (`npm ls next --depth=0` on 2026-04-12).
+- Matching companion packages also resolve to `@next/mdx@15.5.15` and `eslint-config-next@15.5.15`.
+- Remaining on the `15.5.x` line is the lower-risk path versus a major upgrade to `16.x`.

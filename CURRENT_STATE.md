@@ -5,6 +5,7 @@
 - Tailwind CSS v4 + Headless UI.
 - Package manager: npm (`package-lock.json` present).
 - Volta pins Node `22.12.0`, npm `10.9.0`.
+- Current verified Next.js toolchain: `next@15.5.15`, `@next/mdx@15.5.15`, `eslint-config-next@15.5.15`.
 
 ## Content Location
 - Home/About/Projects/Travel/Uses pages: `src/app/*/page.tsx`.

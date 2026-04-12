@@ -36,5 +36,13 @@
 - Validation after the `uses` page rewrite: `npm run lint` passed; `npm run build` passed.
 - Remaining `P0` primary-page cleanup scope is now centered on `src/app/speaking/page.tsx` and `src/app/articles/page.tsx` intro copy.
 
+## Round Notes (2026-04-12)
+- User completed local upgrade of `next`, `@next/mdx`, and `eslint-config-next` from `15.5.12` to `15.5.15`.
+- Codex verified the resulting installed dependency graph with `npm ls`.
+- User confirmed local `npm run lint` and `npm run build` passed after the upgrade.
+- User later completed a successful local `npm audit --package-lock-only --json`.
+- Current audit baseline after the Next.js upgrade: `14` total vulnerabilities (`8 moderate`, `6 high`, `0 critical`, `0 low`), and `next` no longer appears in the findings.
+- Follow-up security task is now narrower: triage and disposition the remaining non-Next dependency findings rather than chase another immediate Next.js patch.
+
 ## Decision Needed
 - None currently.
