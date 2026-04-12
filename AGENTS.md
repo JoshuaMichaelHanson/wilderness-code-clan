@@ -50,17 +50,18 @@ Notes:
   - default export rendering `ArticleLayout`
 - Article index pages call `getAllArticles()` from `src/lib/articles.ts`.
 - RSS route: `src/app/feed.xml/route.ts` crawls rendered article pages and builds feed XML.
-- Static pages still carrying template-style filler: `speaking` (Travel), `uses`, and parts of `articles` intro.
+- The old template `speaking` route is now retired from navigation and redirects to `/articles`.
+- Static page cleanup still relevant for parts of `articles` intro and smaller placeholder/link issues elsewhere.
 
 ## Known Issues / TODOs
 - About image import blocker is resolved (`@/images/jmh-portrait.jpg` is in use).
-- Many leftover template references remain in `speaking`/`uses`/`articles` intro (Projects and MDX post bodies already replaced).
-- Multiple placeholder links (`href="#"`) still present across `speaking`, Home, and About.
+- The old `speaking`/Travel page has been removed from navigation and replaced with a redirect to `/articles`.
+- Multiple placeholder links (`href="#"`) still present across Home and About.
 - Home/About include social placeholders (X/Instagram) and Home resume CTA still points to `#`.
 - Newsletter form posts to static thank-you page only (no actual subscription backend).
 - RSS feed description is still template copy (`"Your blog description"`).
 - Security audit tooling is no longer network-blocked, but remaining moderate/low findings still need triage.
-- Current likely next content task: replace `src/app/uses/page.tsx` template entries with the owner’s real hardware/software list once provided.
+- Current likely next content task: rewrite the intro copy in `src/app/articles/page.tsx` and clean up remaining placeholder links.
 
 ## Security Checklist
 Run these before production deploy and record results in `SECURITY.md`:

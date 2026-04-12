@@ -48,8 +48,8 @@ npm run lint
 
 - Projects page has already been rewritten with real repositories and links.
 - Article archive has been replaced with 10 personal placeholder posts.
-- Remaining template-heavy pages are `uses`, `speaking` (used as Travel), and the intro copy on `articles`.
-- Placeholder links still exist on Home/About and throughout `speaking`.
+- Remaining template-heavy primary content is mostly the intro copy on `articles`.
+- Placeholder links still exist on Home/About.
 - RSS description is still generic and needs a site-authentic replacement.
 
 ## Repo Docs
