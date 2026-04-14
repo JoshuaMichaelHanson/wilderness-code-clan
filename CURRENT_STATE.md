@@ -13,6 +13,7 @@
 - Article index/feed wiring: `src/lib/articles.ts`, `src/app/feed.xml/route.ts`.
 - Images: local static imports from `src/images/*` plus one article-local PNG.
 - Legacy route note: `src/app/speaking/page.tsx` now redirects to `/articles` and is no longer a navigational section.
+- Article taxonomy note: tags now live directly in each MDX article export and are aggregated dynamically at runtime/build time.
 
 ## Template/Filler Status
 - Heavy template remnants in:
@@ -32,6 +33,7 @@
 - Articles archive contains 10 personal placeholder posts under `src/app/articles/*/page.mdx`.
 - Uses page now reflects the owner’s actual workstation, gaming rig, development tools, rides, and garage equipment.
 - Travel is no longer a top-level section; topic separation is expected to happen later via article taxonomy/tags instead of dedicated static pages.
+- The articles index now supports dynamic tag filtering with a textbox + datalist suggestions and shareable URL filters such as `/articles?tag=travel`.
 
 ## Build + Ops Assumptions
 - Standard Next scripts: `dev`, `build`, `start`, `lint`.

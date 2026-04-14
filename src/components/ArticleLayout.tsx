@@ -1,6 +1,7 @@
 'use client'
 
 import { useContext } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 import { AppContext } from '@/app/providers'
@@ -58,6 +59,19 @@ export function ArticleLayout({
                 <span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />
                 <span className="ml-3">{formatDate(article.date)}</span>
               </time>
+              {article.tags && article.tags.length > 0 ? (
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {article.tags.map((tag) => (
+                    <Link
+                      key={tag}
+                      href={`/articles?tag=${encodeURIComponent(tag)}#tag-filter`}
+                      className="rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-600 transition hover:bg-zinc-200 hover:text-zinc-900 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
+                    >
+                      #{tag}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </header>
             <Prose className="mt-8" data-mdx-content>
               {children}

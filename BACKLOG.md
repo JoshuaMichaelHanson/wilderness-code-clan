@@ -16,9 +16,9 @@
 - [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states (currently in Home and About).
 - [ ] `P1` Triage and document remaining moderate/low `npm audit` findings (no current high/critical).
 - [ ] `P1` Add baseline SEO/social metadata (`openGraph`, `twitter`, canonical/metadataBase) across key pages.
-- [ ] `P1` Replace RSS template metadata (`"Your blog description"`) with site-authentic copy and keep metadata consistent across feed/pages.
+- [x] `P1` Replace RSS template metadata (`"Your blog description"`) with site-authentic copy and keep metadata consistent across feed/pages.
 - [ ] `P1` Build image ingestion pipeline scripts/process for large personal archive import.
-- [ ] `P1` Add consistent article taxonomy strategy (categories/tags if adopted) and archive navigation.
+- [x] `P1` Add consistent article taxonomy strategy (categories/tags if adopted) and archive navigation.
 - [ ] `P2` Replace newsletter placeholder flow with real provider or clearly mark as non-functional.
 - [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
 
@@ -48,6 +48,12 @@
 - Rewrote the `Articles` archive intro to match the actual site themes instead of template copy.
 - Replaced the RSS feed template description with site-authentic copy and added a visible footer link to `/feed.xml`.
 - The site is now in a credible V1 state for deployment; remaining backlog items are post-V1 or secondary polish.
+
+## Round Notes (2026-04-13)
+- Added file-based article taxonomy by extending each MDX `article` export with `tags`.
+- `src/lib/articles.ts` now normalizes tags and derives the full available tag list dynamically.
+- `/articles` now supports URL-driven filtering via `?tag=...`, a datalist-backed filter input, clickable tag chips, and visible per-article tags on both archive cards and article pages.
+- Validation after taxonomy implementation: `npm run lint` passed; `npm run build` passed.
 
 ## Decision Needed
 - None currently.

@@ -45,10 +45,11 @@ Notes:
 
 ## Content System Overview
 - Post source of truth: each `src/app/articles/<slug>/page.mdx` exports:
-  - `article` object: `title`, `description`, `author`, `date`
+  - `article` object: `title`, `description`, `author`, `date`, optional `tags`
   - `metadata` for Next.js
   - default export rendering `ArticleLayout`
 - Article index pages call `getAllArticles()` from `src/lib/articles.ts`.
+- Article tags are derived dynamically from MDX metadata and exposed on `/articles` as URL-driven filters (`/articles?tag=travel`).
 - RSS route: `src/app/feed.xml/route.ts` crawls rendered article pages and builds feed XML.
 - The old template `speaking` route is now retired from navigation and redirects to `/articles`.
 - Static page cleanup still relevant for parts of `articles` intro and smaller placeholder/link issues elsewhere.
@@ -59,9 +60,9 @@ Notes:
 - Multiple placeholder links (`href="#"`) still present across Home and About.
 - Home/About include social placeholders (X/Instagram) and Home resume CTA still points to `#`.
 - Newsletter form posts to static thank-you page only (no actual subscription backend).
-- RSS feed description is still template copy (`"Your blog description"`).
+- RSS feed description has been replaced with site-authentic copy and the footer now links to `/feed.xml`.
 - Security audit tooling is no longer network-blocked, but remaining moderate/low findings still need triage.
-- Current likely next content task: rewrite the intro copy in `src/app/articles/page.tsx` and clean up remaining placeholder links.
+- Article taxonomy now uses file-based `tags` in MDX; next likely content task is refining tag conventions and cleaning remaining placeholder links.
 
 ## Security Checklist
 Run these before production deploy and record results in `SECURITY.md`:
