@@ -180,6 +180,130 @@
       "description": "Concentration in Web Application Development"
     },
     {
+      "id": "credly-3df87add-9f2f-4713-a3fc-174f07eaba71",
+      "title": "Build Infrastructure with Terraform on Google Cloud Skill Badge",
+      "issuer": "Google Cloud",
+      "source": "credly",
+      "type": "badge",
+      "skills": [
+        "automation",
+        "cloud"
+      ],
+      "featured": false,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-credly-credential",
+      "issuedAt": "2025-04-22",
+      "verificationUrl": "https://www.credly.com/badges/3df87add-9f2f-4713-a3fc-174f07eaba71",
+      "platform": "Credly"
+    },
+    {
+      "id": "credly-85b6f965-e000-4d8f-855e-4e2a0e419d30",
+      "title": "Associate Cloud Engineer Certification",
+      "issuer": "Google Cloud",
+      "source": "credly",
+      "type": "certification",
+      "skills": [
+        "cloud",
+        "engineering",
+        "networking"
+      ],
+      "featured": true,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-credly-credential",
+      "issuedAt": "2025-06-05",
+      "expiresAt": "2028-06-05",
+      "verificationUrl": "https://www.credly.com/badges/85b6f965-e000-4d8f-855e-4e2a0e419d30",
+      "platform": "Credly"
+    },
+    {
+      "id": "credly-880a4fd7-69fc-4cff-8e36-c0965f37bc40",
+      "title": "Develop Your Google Cloud Network Skill Badge",
+      "issuer": "Google Cloud",
+      "source": "credly",
+      "type": "badge",
+      "skills": [
+        "cloud",
+        "networking"
+      ],
+      "featured": false,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-credly-credential",
+      "issuedAt": "2025-04-04",
+      "verificationUrl": "https://www.credly.com/badges/880a4fd7-69fc-4cff-8e36-c0965f37bc40",
+      "platform": "Credly"
+    },
+    {
+      "id": "credly-b144ec51-6882-4829-8990-49605951cb4a",
+      "title": "Set Up an App Dev Environment on Google Cloud Skill Badge",
+      "issuer": "Google Cloud",
+      "source": "credly",
+      "type": "badge",
+      "skills": [
+        "cloud",
+        "engineering"
+      ],
+      "featured": false,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-credly-credential",
+      "issuedAt": "2025-03-28",
+      "verificationUrl": "https://www.credly.com/badges/b144ec51-6882-4829-8990-49605951cb4a",
+      "platform": "Credly"
+    },
+    {
+      "id": "credly-c4ee50b9-236f-4981-8b44-6d3101ecacc3",
+      "title": "Implement Load Balancing on Compute Engine Skill Badge",
+      "issuer": "Google Cloud",
+      "source": "credly",
+      "type": "badge",
+      "skills": [
+        "cloud",
+        "networking"
+      ],
+      "featured": false,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-credly-credential",
+      "issuedAt": "2025-03-28",
+      "verificationUrl": "https://www.credly.com/badges/c4ee50b9-236f-4981-8b44-6d3101ecacc3",
+      "platform": "Credly"
+    },
+    {
+      "id": "pluralsight-098aed6a-b20b-47f6-ae6e-ce3de1a4ec1e",
+      "title": "Information and Cyber Security Literacy: Developing Security Concerns",
+      "issuer": "Pluralsight",
+      "source": "pluralsight",
+      "type": "badge",
+      "skills": [
+        "security"
+      ],
+      "featured": false,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-pluralsight-badge",
+      "issuedAt": "2026-12-02",
+      "verificationUrl": "https://app.pluralsight.com/achievements/share/098aed6a-b20b-47f6-ae6e-ce3de1a4ec1e",
+      "description": "Awarded for completing the 42-minute course."
+    },
+    {
+      "id": "pluralsight-e172df87-6dd2-445d-90af-5a3f037a46b0",
+      "title": "Weekly Goal 1x",
+      "issuer": "Pluralsight",
+      "source": "pluralsight",
+      "type": "badge",
+      "skills": [],
+      "featured": false,
+      "publication": "public",
+      "verificationStatus": "issuer-link",
+      "sourceRef": "owner-shared-pluralsight-badge",
+      "issuedAt": "2026-11-29",
+      "verificationUrl": "https://app.pluralsight.com/achievements/share/e172df87-6dd2-445d-90af-5a3f037a46b0",
+      "description": "Awarded for reaching a weekly learning goal once in 2026."
+    },
+    {
       "id": "wsu-bs",
       "title": "B.S. Computer Science",
       "issuer": "Winona State University",

@@ -2,7 +2,7 @@
 
 ## Phase 1
 
-The public snapshot contains 29 self-reported university courses (19 Winona State and 10 Boston University) and two degrees. Both CS 399 courses have distinct IDs. The Boston University degree keeps its year-only date, and the Winona State degree has no supplied date. All 11 employer-associated credentials and four teaching candidates still require approval. Public provenance labels describe the source without exposing the private handoff references.
+Phase 1 started with 29 self-reported university courses (19 Winona State and 10 Boston University) and two degrees. Both CS 399 courses have distinct IDs. The Boston University degree keeps its year-only date, and the Winona State degree has no supplied date. All 11 employer-associated credentials and four teaching candidates still require approval. Public provenance labels describe the source without exposing the private handoff references.
 
 The site uses the Next.js 15 App Router under `src/app`, React 19, strict TypeScript, and Tailwind CSS 4. Phase 2 can use `Container` and the existing system sans typography, zinc and teal palette, and `next-themes` class-based theme. `Header` contains the desktop and mobile navigation, and `Footer` carries a separate link list. Pages export Next.js `Metadata`, and images use local imports and `next/image`. The RSS route discovers articles only. The standard `next build` and `next start` scripts fit the existing GitHub-to-Dokploy deployment. The repository's Dockerfile is for development, and no production service configuration is tracked here.
 
@@ -43,6 +43,34 @@ On 2026-12-10, 10 data tests and two production HTML tests passed, along with li
 
 The exporter runs locally with the repo's pinned Node 22.12.0 and npm 10.9.0. It validates the input, copies an explicit field list, sorts by stable ID, and retains relationships only between public records. URL validation checks syntax and approved hosts and paths. Confirm authenticity and permission during review. Provider-specific metadata stays in the private manifest. Keep the complete manifest for future exports and run one write at a time.
 
-## Provider status
+## Phase 3 provider discovery
 
-The site uses the curated academic records. Credly and Pluralsight discovery is scheduled for Phase 3. Coursera credentials and teaching remain pending owner review. Deployment and provider refresh follow the existing manual workflow.
+Both providers use manual publishing. The December 10, 2026 checks used bounded unauthenticated requests and recorded HTTP metadata. No provider inventory was collected.
+
+| Provider | URL checked | Observation | Publishing route |
+| --- | --- | --- | --- |
+| Credly | `https://www.credly.com/users/josh-hanson.d5bbb1b2/badges.json` | HEAD returned `200 application/json`. Credly documents authenticated issuer integrations and restricts automated access to the service. The candidate is undocumented as a public inventory API, and the body and schema were left uninspected. | Copy the individual badge's Public Link from Credly's Share menu. [Issuer authentication](https://credlyissuer.zendesk.com/hc/en-us/articles/34220550685851-OAuth-for-authorization) · [User terms](https://info.credly.com/user-terms-of-service) · [Public link instructions](https://support.credly.com/hc/en-us/articles/360041543152-Can-I-attach-my-badge-to-my-email-signature) |
+| Credly profile | `https://www.credly.com/users/josh-hanson.d5bbb1b2/badges/credly` | HEAD returned `200 text/html`. | Use a shareable profile URL as an optional `referenceUrl`. [Profile sharing](https://support.credly.com/hc/en-us/articles/360039852511-How-do-I-share-my-profile) |
+| Pluralsight | `https://app.pluralsight.com/profile/JeepinJ` | HEAD returned `405`. A bounded GET returned `200 text/html` and discarded the body. The developer portal describes keyed plan APIs. The site's robots rules block general crawlers, and its terms restrict automated access. | Use the profile as an optional `referenceUrl` after checking its public visibility. Use the Trophy case or course completion certificate for owner-reviewed metadata. [Profile settings](https://help.pluralsight.com/hc/en-us/articles/24426448258964-Profile) · [Developer portal](https://developer.pluralsight.com/) · [Terms](https://www.pluralsight.com/content/pluralsight/en/terms.html) |
+
+### Stage credentials offline
+
+Create a private JSON manifest with `schemaVersion: 1` and `records`. For each entry, supply a stable `id`, `title`, actual `issuer`, `source`, credential `type`, `skills` array, and public-safe `sourceRef`. Use `platform` when the platform differs from the issuer. Use `badge` for an earned badge and `course-certificate` for a course completion certificate. Keep the precision of each supplied date and leave missing fields blank by omitting them. Keep original certificates and screenshots in private storage.
+
+- **Credly**. Use the badge's individual Public Link as `verificationUrl` after opening it while signed out. Set `verificationStatus` to `issuer-link` when it points to the individual credential and reserve `issuer-verified` for explicit confirmation of the issuer record. Use `source: "credly"` with the actual issuer.
+- **Pluralsight**. For a public individual badge share link, use `verificationUrl` and `verificationStatus: "issuer-link"` after checking that the page shows the achievement when signed out. For metadata from a downloaded completion certificate, use `verificationStatus: "self-reported"`. Use `source: "pluralsight"` and add the public profile as an optional `referenceUrl`. [Badge sharing](https://help.pluralsight.com/hc/en-us/articles/24418763671060-Badges) · [Completion certificates](https://help.pluralsight.com/hc/en-us/articles/24418760491924-Certificate-of-completion)
+
+Run the staging command with a new output file in an existing private directory outside the checkout. The command validates fields and URLs, rejects duplicate IDs and credential URLs, and marks every staged row `review-required`. `featured` defaults to `false` and `verificationStatus` defaults to `self-reported`.
+
+```powershell
+npm run achievements:stage -- --input "C:\private\new-credentials.json" --output "C:\private\provider-review.json"
+npm run achievements:export -- --input "C:\private\achievements.json" --input "C:\private\provider-review.json"
+```
+
+After approving selected staged rows, run the same export with `--write` and review the public diff. Use each stable ID once across your manifests. If a badge is already present, edit its existing row and retain its ID. Coursera credentials and teaching remain pending owner review.
+
+The first owner-approved provider batch added one Google Cloud certification, four Google Cloud skill badges, and two Pluralsight badges to the public snapshot.
+
+### Phase 3 verification
+
+The 14 data tests, two production route tests, lint, typecheck, and `npm run build` passed with the pinned Node and npm versions. A local CLI check verified that staging protects existing review files, rejects output inside the checkout, and keeps the export preview at 31 public records while a staged fixture awaits approval. A separate `--write` check published an approved fixture in a temporary copy.

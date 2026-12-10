@@ -3,6 +3,7 @@ import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 
 import { projectPublicAchievements } from '../../src/lib/achievements/projection.ts'
+import { readAchievementInputs } from './read-inputs.mjs'
 
 const destination = new URL(
   '../../src/lib/achievements/achievements.public.json',
@@ -22,17 +23,9 @@ async function exportSnapshot() {
     )
   }
 
-  const inputs = await Promise.all(
-    values.input.map(async (path, index) => {
-      try {
-        const text = await readFile(path, 'utf8')
-        return JSON.parse(text.replace(/^\uFEFF/, ''))
-      } catch {
-        throw new Error(`Input ${index + 1} must be a readable JSON file`)
-      }
-    }),
+  const snapshot = projectPublicAchievements(
+    await readAchievementInputs(values.input),
   )
-  const snapshot = projectPublicAchievements(inputs)
   const output = `${JSON.stringify(snapshot, null, 2)}\n`
 
   const current = await readFile(destination, 'utf8').catch((error) => {

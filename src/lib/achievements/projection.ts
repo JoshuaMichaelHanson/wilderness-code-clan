@@ -51,15 +51,23 @@ interface PublicSnapshot {
   records: PublicAchievement[]
 }
 
+type AchievementRecord =
+  | PublicAchievement
+  | (Omit<PublicAchievement, 'publication'> & {
+      publication: 'review-required'
+    })
+
 const approvedPaths = {
   referenceUrl: {
     'www.bu.edu': /^\/csmet\/profile\/[a-z0-9-]+\/?$/i,
     'www.linkedin.com': /^\/in\/[a-z0-9-]+\/?$/i,
-    'www.credly.com': /^\/users\/[a-z0-9.-]+\/?$/i,
+    'www.credly.com': /^\/users\/[a-z0-9.-]+(?:\/badges(?:\/credly)?)?\/?$/i,
     'app.pluralsight.com': /^\/profile\/[a-z0-9_-]+\/?$/i,
   },
   verificationUrl: {
     'www.credly.com': /^\/badges\/[a-z0-9-]+(?:\/public_url)?\/?$/i,
+    'app.pluralsight.com':
+      /^\/achievements\/share\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/?$/i,
     'www.coursera.org':
       /^\/account\/accomplishments\/(?:verify|specialization|professional-cert)\/[a-z0-9]+\/?$/i,
   },
@@ -160,27 +168,35 @@ function readPublicUrl(value: unknown, field: keyof typeof approvedPaths) {
   return url.href
 }
 
-function parseRecord(input: unknown): {
+function parseRecord(
+  input: unknown,
+  staging: boolean,
+): {
   id: string
-  publicRecord?: PublicAchievement
+  record?: AchievementRecord
 } {
   if (!isObject(input)) invalid('record')
 
-  const publication = readChoice(
-    input.publication,
-    ['public', 'review-required'] as const,
-    'publication',
-  )
+  const publication = staging
+    ? 'review-required'
+    : readChoice(
+        input.publication,
+        ['public', 'review-required'],
+        'publication',
+      )
   const id = readSlug(input.id, 'id')
   const title = readText(input.title, 'title')
   const issuer = readText(input.issuer, 'issuer')
   const source = readChoice(input.source, achievementSources, 'source')
   const type = readChoice(input.type, achievementTypes, 'type')
   const skills = readSlugs(input.skills, 'skills')
-  const featured = input.featured
+  const featured =
+    staging && input.featured === undefined ? false : input.featured
   if (typeof featured !== 'boolean') invalid('featured')
   const verificationStatus = readChoice(
-    input.verificationStatus,
+    staging && input.verificationStatus === undefined
+      ? 'self-reported'
+      : input.verificationStatus,
     verificationStatuses,
     'verificationStatus',
   )
@@ -192,9 +208,9 @@ function parseRecord(input: unknown): {
       ? undefined
       : readSlugs(input.relatedIds, 'relatedIds')
 
-  if (publication === 'review-required') return { id }
+  if (!staging && publication === 'review-required') return { id }
 
-  const publicRecord: PublicAchievement = {
+  const record: AchievementRecord = {
     id,
     title,
     issuer,
@@ -220,18 +236,31 @@ function parseRecord(input: unknown): {
     'description',
   ] as const) {
     if (input[field] !== undefined)
-      publicRecord[field] = readText(input[field], field)
+      record[field] = readText(input[field], field)
   }
 
-  if (verificationStatus !== 'self-reported' && !publicRecord.verificationUrl) {
+  if (verificationStatus !== 'self-reported' && !record.verificationUrl) {
     invalid('verificationUrl for issuer verification')
   }
-  return { id, publicRecord }
+  return { id, record }
 }
 
-export function projectPublicAchievements(inputs: unknown[]): PublicSnapshot {
-  const seen = new Set<string>()
-  const publicRecords = new Map<string, PublicAchievement>()
+function verificationIdentity(value: string) {
+  const url = new URL(value)
+  const path = url.pathname.replace(/\/$/, '')
+  if (url.hostname === 'www.credly.com') {
+    return url.origin + path.toLowerCase().replace(/\/public_url$/, '')
+  }
+  if (url.hostname === 'app.pluralsight.com') {
+    return url.origin + path.toLowerCase()
+  }
+  return url.origin + path
+}
+
+function parseSnapshots(inputs: unknown[], staging: boolean) {
+  const ids = new Set<string>()
+  const verificationLinks = new Set<string>()
+  const records: AchievementRecord[] = []
 
   inputs.forEach((input, inputIndex) => {
     if (
@@ -246,10 +275,20 @@ export function projectPublicAchievements(inputs: unknown[]): PublicSnapshot {
 
     input.records.forEach((record: unknown, recordIndex: number) => {
       try {
-        const { id, publicRecord } = parseRecord(record)
-        if (seen.has(id)) throw new Error('Duplicate id')
-        seen.add(id)
-        if (publicRecord) publicRecords.set(id, publicRecord)
+        const parsed = parseRecord(record, staging)
+        if (ids.has(parsed.id)) throw new Error('Duplicate id')
+        ids.add(parsed.id)
+        if (!parsed.record) return
+
+        const { verificationUrl } = parsed.record
+        if (verificationUrl) {
+          const identity = verificationIdentity(verificationUrl)
+          if (verificationLinks.has(identity))
+            throw new Error('Duplicate credential verification URL')
+          verificationLinks.add(identity)
+        }
+
+        records.push(parsed.record)
       } catch (error) {
         const reason = error instanceof Error ? error.message : 'Invalid record'
         throw new Error(
@@ -259,12 +298,21 @@ export function projectPublicAchievements(inputs: unknown[]): PublicSnapshot {
     })
   })
 
-  const records = [...publicRecords.values()].sort((left, right) =>
-    left.id < right.id ? -1 : 1,
+  return records.sort((left, right) => (left.id < right.id ? -1 : 1))
+}
+
+export function stageManualAchievements(inputs: unknown[]) {
+  return { schemaVersion: 1, records: parseSnapshots(inputs, true) }
+}
+
+export function projectPublicAchievements(inputs: unknown[]): PublicSnapshot {
+  const records = parseSnapshots(inputs, false).filter(
+    (record) => record.publication === 'public',
   )
+  const publicIds = new Set(records.map(({ id }) => id))
   for (const record of records) {
     const relatedIds = record.relatedIds?.filter(
-      (relatedId) => relatedId !== record.id && publicRecords.has(relatedId),
+      (relatedId) => relatedId !== record.id && publicIds.has(relatedId),
     )
     record.relatedIds = relatedIds?.length ? relatedIds : undefined
   }

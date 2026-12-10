@@ -24,7 +24,7 @@
 - [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
 - [x] Achievements Phase 1: curate public records and verify the offline approval and export workflow. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md).
 - [x] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-2).
-- [ ] Achievements Phase 3: investigate public provider access and add supported offline adapters where appropriate.
+- [x] Achievements Phase 3: check public provider access and add offline staging for Credly and Pluralsight. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-3-provider-discovery).
 - [ ] Achievements Phase 4 (conditional): document or set up approved refresh and storage operations.
 
 ## Round Notes (2026-02-22)
