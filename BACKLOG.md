@@ -23,7 +23,7 @@
 - [ ] `P2` Replace newsletter placeholder flow with real provider or clearly mark as non-functional.
 - [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
 - [x] Achievements Phase 1: curate public records and verify the offline approval and export workflow. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md).
-- [ ] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls.
+- [x] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-2).
 - [ ] Achievements Phase 3: investigate public provider access and add supported offline adapters where appropriate.
 - [ ] Achievements Phase 4 (conditional): document or set up approved refresh and storage operations.
 

@@ -10,7 +10,8 @@
     "start-docker": "next start -H 0.0.0.0 -p 3000",
     "lint": "next lint",
     "achievements:export": "node --experimental-strip-types scripts/achievements/export.mjs",
-    "test:achievements": "node --experimental-strip-types scripts/achievements/projection.test.mjs"
+    "test:achievements": "node --experimental-strip-types --experimental-test-isolation=none --test scripts/achievements/*.test.mjs",
+    "test:achievements:route": "node scripts/achievements/route.integration.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.6",
