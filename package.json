@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "start-docker": "next start -H 0.0.0.0 -p 3000",
-    "lint": "next lint"
+    "lint": "next lint",
+    "achievements:export": "node --experimental-strip-types scripts/achievements/export.mjs",
+    "test:achievements": "node --experimental-strip-types scripts/achievements/projection.test.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.6",

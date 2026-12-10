@@ -14,13 +14,17 @@
 - [x] `P0` Replace all template MDX posts with authentic placeholder stories (minimum 10 believable archive posts).
 - [x] `P0` Replace template-heavy primary pages (`articles` intro copy remains).
 - [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states (currently in Home and About).
-- [ ] `P1` Triage and document remaining moderate/low `npm audit` findings (no current high/critical).
+- [ ] `P0` Triage the current lockfile advisories before deployment. The live Phase 1 audit reported 2 critical, 12 high, and 15 moderate findings. See [SECURITY.md](SECURITY.md#verification-evidence-achievements-phase-1).
 - [ ] `P1` Add baseline SEO/social metadata (`openGraph`, `twitter`, canonical/metadataBase) across key pages.
 - [ ] `P1` Replace RSS template metadata (`"Your blog description"`) with site-authentic copy and keep metadata consistent across feed/pages.
 - [ ] `P1` Build image ingestion pipeline scripts/process for large personal archive import.
 - [ ] `P1` Add consistent article taxonomy strategy (categories/tags if adopted) and archive navigation.
 - [ ] `P2` Replace newsletter placeholder flow with real provider or clearly mark as non-functional.
 - [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
+- [x] Achievements Phase 1: curate public records and verify the offline approval and export workflow. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md).
+- [ ] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls.
+- [ ] Achievements Phase 3: investigate public provider access and add supported offline adapters where appropriate.
+- [ ] Achievements Phase 4 (conditional): document or set up approved refresh and storage operations.
 
 ## Round Notes (2026-02-22)
 - Source audit confirmed the next highest-priority unblocked item was `P0` primary-page cleanup (`projects`, `speaking`, `uses`, `articles` intro copy).

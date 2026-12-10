@@ -183,3 +183,14 @@
 - Installed resolution currently reports `next@15.5.15` (`npm ls next --depth=0` on 2026-04-12).
 - Matching companion packages also resolve to `@next/mdx@15.5.15` and `eslint-config-next@15.5.15`.
 - Remaining on the `15.5.x` line is the lower-risk path versus a major upgrade to `16.x`.
+
+## Verification Evidence (Achievements Phase 1)
+
+- On 2026-12-10 UTC, `npm ci`, `npm run lint`, `npm exec -- tsc --noEmit --incremental false`, all six `npm run test:achievements` tests, and `npm run build` passed on Windows using Node 22.12.0 and npm 10.9.0. The build emitted the existing Tailwind `@screen lg` warning from `typography.ts`.
+- The live `npm audit --package-lock-only --json` reported **29 findings** (2 critical, 12 high, 15 moderate), including a critical finding for the direct `next` dependency. This result supersedes the historical audit totals above. Phase 1 kept the existing dependency set and lockfile.
+- A local production server returned all four headers from `next.config.mjs` without `X-Powered-By`. The homepage advertised `https://wilderness-code-clan.com/feed.xml`, and the feed returned HTTP 200. The Dokploy environment was outside this local verification.
+- The repository secret pattern scan found only the documented scan patterns. Review-only IDs, titles, and distinct links were absent from the public snapshot, production build, and public assets. The raw handoff remains ignored and untracked in the local checkout.
+
+### Decision Needed
+
+Review the critical and high dependency findings before promoting another build through the production deployment pipeline.
