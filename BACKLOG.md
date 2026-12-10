@@ -14,7 +14,8 @@
 - [x] `P0` Replace all template MDX posts with authentic placeholder stories (minimum 10 believable archive posts).
 - [x] `P0` Replace template-heavy primary pages (`articles` intro copy remains).
 - [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states (currently in Home and About).
-- [ ] `P0` Triage the current lockfile advisories before deployment. The live Phase 1 audit reported 2 critical, 12 high, and 15 moderate findings. See [SECURITY.md](SECURITY.md#verification-evidence-achievements-phase-1).
+- [x] `P0` Remediate the Phase 1 critical and high dependency advisories. The live audit now reports zero findings at those severities. See [SECURITY.md](SECURITY.md#verification-evidence-dependency-remediation).
+- [ ] `P1` Triage the 15 remaining moderate npm audit findings.
 - [ ] `P1` Add baseline SEO/social metadata (`openGraph`, `twitter`, canonical/metadataBase) across key pages.
 - [ ] `P1` Replace RSS template metadata (`"Your blog description"`) with site-authentic copy and keep metadata consistent across feed/pages.
 - [ ] `P1` Build image ingestion pipeline scripts/process for large personal archive import.
