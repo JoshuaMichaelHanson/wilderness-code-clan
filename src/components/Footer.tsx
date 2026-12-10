@@ -30,6 +30,7 @@ export function Footer() {
                 <NavLink href="/about">About</NavLink>
                 <NavLink href="/articles">Articles</NavLink>
                 <NavLink href="/projects">Projects</NavLink>
+                <NavLink href="/achievements">Achievements</NavLink>
                 <NavLink href="/uses">Uses</NavLink>
                 <NavLink href="/feed.xml">RSS</NavLink>
               </div>

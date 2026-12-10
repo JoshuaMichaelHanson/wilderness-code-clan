@@ -94,3 +94,6 @@ xcuserdata/
 
 # Rider
 *.sln.iml
+
+# private LLM Docs and such
+.llm-docs

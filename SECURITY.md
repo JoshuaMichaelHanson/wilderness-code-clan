@@ -1,9 +1,8 @@
 # SECURITY
 
 ## Last Updated
-- Date: 2026-04-12
-- Scope: dependency posture, Next.js version review, obvious app misconfig checks, documentation sync, and Next.js patch upgrade tracking.
-- Last command-based verification run by Codex in this session: 2026-04-12 (`npm ls next @next/mdx eslint-config-next --depth=0`).
+- Date (UTC): 2026-12-10
+- Scope: critical and high dependency advisory remediation, clean production build, and local runtime checks. See [Dependency remediation](#verification-evidence-dependency-remediation) for the current results.
 
 ## Verification Evidence (Round 2)
 - Timestamp (UTC): 2026-02-06 06:54:40Z
@@ -114,14 +113,14 @@
 - Notable detail: `next` does not appear in the current audit findings after the upgrade to `15.5.15`.
 - Current findings include packages such as `undici`, `serialize-javascript`, `terser-webpack-plugin`, `minimatch`, `flatted`, `webpack`, `ajv`, `js-yaml`, `mdast-util-to-hast`, and the `@mapbox/rehype-prism` / `refractor` / `prismjs` chain.
 
-## What Was Verified
+## Historical Verification Summary (April 2026)
 - Runtime versions are now aligned with repo Volta pins: Node `22.12.0`, npm `10.9.0`.
 - Dependency installation, audit, build, and lint commands were all executed in this environment.
 - Current resolved Next.js version is now `15.5.15`.
 - Tailwind dependency chain now resolves to `@tailwindcss/postcss@4.1.18` and `@tailwindcss/oxide@4.1.18`.
 - Existing baseline response hardening in `next.config.mjs` remains in place.
 
-## Findings
+## Historical Findings (through April 2026)
 
 ### 1. Remaining npm audit vulnerabilities are moderate/low only (Medium)
 - `npm audit --package-lock-only --json` now reports `29` total vulnerabilities with `0 high` and `0 critical`.
@@ -171,15 +170,24 @@
 - Upgraded `@tailwindcss/postcss` and `tailwindcss` to `4.1.18` to clear the remaining high advisory chain from `tar`/`oxide`.
 
 ## Next Actions Required
-1. Triage the remaining `14` audit findings and document which are runtime-relevant versus dev/build-only transitive issues.
-2. Prioritize remediation or risk acceptance for the current `6 high` findings, especially `undici`, `serialize-javascript`, `terser-webpack-plugin`, `minimatch`, and `flatted`.
-3. Execute the secret scan command again as final pre-release evidence:
-   - `rg -n "(API_KEY|SECRET|TOKEN|PASSWORD|PRIVATE_KEY|BEGIN RSA|BEGIN OPENSSH|AKIA)" -g'!*package-lock.json' .`
-4. Verify security headers from `next.config.mjs` in production HTTP responses.
-5. Confirm `NEXT_PUBLIC_SITE_URL` is set to canonical HTTPS domain in deploy environment.
+
+1. Triage the 15 moderate findings and identify which affect the production dependency graph.
+2. Verify security headers and `NEXT_PUBLIC_SITE_URL` on the Dokploy deployment.
 
 ## Next.js Version Notes
-- Declared range: `^15.5.15` in `package.json`.
-- Installed resolution currently reports `next@15.5.15` (`npm ls next --depth=0` on 2026-04-12).
-- Matching companion packages also resolve to `@next/mdx@15.5.15` and `eslint-config-next@15.5.15`.
-- Remaining on the `15.5.x` line is the lower-risk path versus a major upgrade to `16.x`.
+- `next`, `@next/mdx`, and `eslint-config-next` declare `^15.5.29` and resolve to `15.5.29`.
+
+## Verification Evidence (Achievements Phase 1)
+
+- On 2026-12-10 UTC, `npm ci`, `npm run lint`, `npm exec -- tsc --noEmit --incremental false`, all six `npm run test:achievements` tests, and `npm run build` passed on Windows using Node 22.12.0 and npm 10.9.0. The build emitted the existing Tailwind `@screen lg` warning from `typography.ts`.
+- The live `npm audit --package-lock-only --json` reported **29 findings** (2 critical, 12 high, 15 moderate), including a critical finding for the direct `next` dependency. This result supersedes the historical audit totals above. Phase 1 kept the existing dependency set and lockfile.
+- A local production server returned all four headers from `next.config.mjs` without `X-Powered-By`. The homepage advertised `https://wilderness-code-clan.com/feed.xml`, and the feed returned HTTP 200. The Dokploy environment was outside this local verification.
+- The repository secret pattern scan found only the documented scan patterns. Review-only IDs, titles, and distinct links were absent from the public snapshot, production build, and public assets. The raw handoff remains ignored and untracked in the local checkout.
+
+## Verification Evidence (Dependency Remediation)
+
+- Upgraded Next.js and its companion packages to `15.5.29`, Sharp to `0.35.6`, and Browserslist to `4.29.6`. Scoped the PostCSS override to Next.js because it declares `8.4.31`. The resulting lockfile resolves PostCSS `8.5.23` for both Next.js and Tailwind.
+- Promoted Sharp to a runtime dependency so production-only installs retain its native packages. The Windows-hosted `npm ci --omit=dev --os=linux --cpu=x64 --libc=glibc` check installed Sharp, its libvips package, and the matching Next.js SWC binary.
+- The live `npm audit --package-lock-only --json` started at 2 critical, 12 high, and 15 moderate findings and ended at **0 critical, 0 high, and 15 moderate**. The final `--audit-level=high` check exited successfully. npm resolved compatible transitive updates and moved Webpack to a version whose dependency tree drops `serialize-javascript`.
+- `npm ci`, `npm run build`, `npm run lint`, `npm exec -- tsc --noEmit --incremental false`, and all six Achievements tests passed with Node 22.12.0 and npm 10.9.0. The existing Tailwind `@screen lg` warning remains.
+- Local production checks passed for the homepage, canonical RSS URL, feed, security headers, highlighted MDX, and Sharp image optimization. The image optimizer served the bundled portrait as a 384px WebP.

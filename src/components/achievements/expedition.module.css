@@ -1,0 +1,44 @@
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 92% 32%, #234b39, transparent 66%),
+    linear-gradient(145deg, #132d25, #101d19);
+}
+
+.contours {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+}
+
+.map {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .plot {
+    container-type: size;
+  }
+
+  .plot[data-motion='on'] .satellite {
+    animation: travel var(--travel-duration, 4s) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes travel {
+  from {
+    transform: translate(
+      calc(-1 * var(--travel-x)),
+      calc(-1 * var(--travel-y))
+    );
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(var(--travel-x), var(--travel-y));
+    opacity: 0.5;
+  }
+}

@@ -14,13 +14,21 @@
 - [x] `P0` Replace all template MDX posts with authentic placeholder stories (minimum 10 believable archive posts).
 - [x] `P0` Replace template-heavy primary pages (`articles` intro copy remains).
 - [ ] `P1` Remove placeholder links (`href="#"`) or route them to real destinations/disabled states (currently in Home and About).
-- [ ] `P1` Triage and document remaining moderate/low `npm audit` findings (no current high/critical).
+- [x] `P0` Remediate the Phase 1 critical and high dependency advisories. The live audit now reports zero findings at those severities. See [SECURITY.md](SECURITY.md#verification-evidence-dependency-remediation).
+- [ ] `P1` Triage the 15 remaining moderate npm audit findings.
 - [ ] `P1` Add baseline SEO/social metadata (`openGraph`, `twitter`, canonical/metadataBase) across key pages.
 - [ ] `P1` Replace RSS template metadata (`"Your blog description"`) with site-authentic copy and keep metadata consistent across feed/pages.
 - [ ] `P1` Build image ingestion pipeline scripts/process for large personal archive import.
 - [ ] `P1` Add consistent article taxonomy strategy (categories/tags if adopted) and archive navigation.
 - [ ] `P2` Replace newsletter placeholder flow with real provider or clearly mark as non-functional.
 - [ ] `P2` Add lightweight CI checks (`lint`, `build`, optional typecheck/audit gate).
+- [x] Achievements Phase 1: curate public records and verify the offline approval and export workflow. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md).
+- [x] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-2).
+- [x] Achievements Phase 3: check public provider access and add offline staging for Credly and Pluralsight. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-3-provider-discovery).
+- [x] Achievements Phase 4: document manual release, revocation, and rollback, and add deployed-page verification. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-4-release-operations).
+- [x] Feature Operation Dustoff and Agent Memory on `/projects` with original SVG artwork. Verified the build, lint, and both desktop and mobile card links.
+- [x] Add Dad’s Garage to the lower Projects grid with a small SVG badge and a live-site link. Verified the build, lint, and rendered card.
+- [x] Give the Data and Networking chips longer desktop connections and marker travel. Verified the production build and Chrome checks at desktop and mobile widths.
 
 ## Round Notes (2026-02-22)
 - Source audit confirmed the next highest-priority unblocked item was `P0` primary-page cleanup (`projects`, `speaking`, `uses`, `articles` intro copy).
