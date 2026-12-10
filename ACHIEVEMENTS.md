@@ -74,3 +74,38 @@ The first owner-approved provider batch added one Google Cloud certification, fo
 ### Phase 3 verification
 
 The 14 data tests, two production route tests, lint, typecheck, and `npm run build` passed with the pinned Node and npm versions. A local CLI check verified that staging protects existing review files, rejects output inside the checkout, and keeps the export preview at 31 public records while a staged fixture awaits approval. A separate `--write` check published an approved fixture in a temporary copy.
+
+## Phase 4 release operations
+
+The manual release uses the approved JSON snapshot in Git as its source of truth. `next build` bundles that snapshot into `/achievements`, so each refresh or revocation takes effect on the next successful deployment. Keep private manifests, original credentials, and any backups outside the checkout and deployment context. The repo has no production volume configuration, and both providers use the manual workflow. Scheduled refresh would require a supported source and owner approval for its storage and schedule.
+
+### Release through GitHub and Dokploy
+
+1. Recheck the affected links and expiry dates, then stage, approve, and export the batch as described above. Review the snapshot diff, including counts and changes to existing IDs. Record the last successful deployment commit so you have a known good snapshot to compare against.
+2. From the checkout you intend to deploy, run the [security checklist](AGENTS.md#security-checklist) and the offline Achievements tests. Keep `NEXT_PUBLIC_SITE_URL` set to the canonical HTTPS origin for the production build.
+
+   ```powershell
+   npm run test:achievements
+   npm run lint
+   npm run build
+   npm run test:achievements:route
+   ```
+
+3. Stage the intended public files and check `git diff --cached --name-only` before committing. Push the reviewed commit to the branch configured for the Dokploy application and confirm that commit in the deployment log. GitHub auto-deploy follows the branch selected in Dokploy. [Dokploy GitHub deployments](https://docs.dokploy.com/docs/core/github)
+4. After the build finishes, run the deployed check from the same release checkout. It compares the public record count, titles, issuers, dates, and links. It also checks homepage and Achievements navigation, response headers, and the canonical RSS link. It exits nonzero on HTTP errors or mismatches. Use the deployment log to distinguish a build failure or stale deployed commit from a page regression.
+
+   ```powershell
+   npm run test:achievements:route -- --url https://wilderness-code-clan.com
+   ```
+
+   The default route test reads the local build artifacts. With `--url`, it sends two bounded GET requests to the specified HTTPS origin or HTTP localhost. For a local production run, `npm run start` serves the build for `--url http://localhost:3000`. To check canonical RSS metadata against a different host, set `NEXT_PUBLIC_SITE_URL` when you run the check.
+
+### Revoke or roll back
+
+- **Revoke one credential.** Set its private manifest back to `review-required`, export with the complete manifest set, and confirm the removal in the diff. Run the release checks and redeploy. For permissions withdrawals, look for copies in earlier public commits and retained caches.
+- **Undo a bad snapshot.** Compare the current snapshot with the last good deployment commit. Restore the snapshot from that commit into a clean worktree, check that its records are still approved, then commit the correction and redeploy through the same branch. Recheck the new release with the deployed command above. This keeps unrelated fixes in the release branch.
+- **Recover from a broken application release.** If the Dokploy app already has registry-backed rollback configured, restore the appropriate prior deployment. Reconcile the Git branch with the intended version before the next deployment and rerun the HTTP checks. [Dokploy rollback modes](https://docs.dokploy.com/docs/core/applications/rollbacks)
+
+### Phase 4 verification
+
+The production build, lint, and all 17 Achievements tests passed. The deployed check passed against a local production process and rejected a fixture with a stale title and the same record count. The public `/achievements` URL returned HTTP 404 during verification. Rerun the deployed check after the release is live.

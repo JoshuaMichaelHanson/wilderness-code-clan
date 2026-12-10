@@ -25,7 +25,7 @@
 - [x] Achievements Phase 1: curate public records and verify the offline approval and export workflow. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md).
 - [x] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-2).
 - [x] Achievements Phase 3: check public provider access and add offline staging for Credly and Pluralsight. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-3-provider-discovery).
-- [ ] Achievements Phase 4 (conditional): document or set up approved refresh and storage operations.
+- [x] Achievements Phase 4: document manual release, revocation, and rollback, and add deployed-page verification. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-4-release-operations).
 
 ## Round Notes (2026-02-22)
 - Source audit confirmed the next highest-priority unblocked item was `P0` primary-page cleanup (`projects`, `speaking`, `uses`, `articles` intro copy).
