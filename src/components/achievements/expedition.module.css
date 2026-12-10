@@ -20,7 +20,7 @@
   }
 
   .plot[data-motion='on'] .satellite {
-    animation: travel 4s ease-in-out infinite alternate;
+    animation: travel var(--travel-duration, 4s) ease-in-out infinite alternate;
   }
 }
 

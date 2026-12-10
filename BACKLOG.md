@@ -26,6 +26,9 @@
 - [x] Achievements Phase 2: build `/achievements` and integrate navigation, responsive views, and accessible controls. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-2).
 - [x] Achievements Phase 3: check public provider access and add offline staging for Credly and Pluralsight. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-3-provider-discovery).
 - [x] Achievements Phase 4: document manual release, revocation, and rollback, and add deployed-page verification. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md#phase-4-release-operations).
+- [x] Feature Operation Dustoff and Agent Memory on `/projects` with original SVG artwork. Verified the build, lint, and both desktop and mobile card links.
+- [x] Add Dad’s Garage to the lower Projects grid with a small SVG badge and a live-site link. Verified the build, lint, and rendered card.
+- [x] Give the Data and Networking chips longer desktop connections and marker travel. Verified the production build and Chrome checks at desktop and mobile widths.
 
 ## Round Notes (2026-02-22)
 - Source audit confirmed the next highest-priority unblocked item was `P0` primary-page cleanup (`projects`, `speaking`, `uses`, `articles` intro copy).

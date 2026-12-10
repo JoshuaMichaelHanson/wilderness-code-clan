@@ -1,16 +1,56 @@
 import { type Metadata } from 'next'
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import artworkAgentMemory from '@/images/logos/agent-memory.svg'
+import logoDadsGarage from '@/images/logos/dads-garage.svg'
 import logoExpressCorsProxy from '@/images/logos/express-cors-proxy.svg'
 import logoMiniGrep from '@/images/logos/mini-grep.svg'
 import logoNationalParks from '@/images/logos/national-parks.svg'
+import artworkOperationDustoff from '@/images/logos/operation-dustoff.svg'
 import logoRustyZipper from '@/images/logos/rusty-zipper.svg'
 import logoWildernessWinterWeather from '@/images/logos/wilderness-winter-weather.svg'
 
-const projects = [
+type ProjectLink = { href: string; label: string }
+
+type Project = {
+  name: string
+  description: string
+  link: ProjectLink
+  secondaryLink?: ProjectLink
+  image: StaticImageData
+  presentation?: 'showcase' | 'illustrated'
+}
+
+const projects: Project[] = [
+  {
+    name: 'Operation Dustoff',
+    description:
+      'A browser arcade game where you fly a rescue helicopter, pick up hostages, and bring them back to base.',
+    link: {
+      href: 'https://dustoff.wilderness-code-clan.com/',
+      label: 'Play in browser',
+    },
+    secondaryLink: {
+      href: 'https://github.com/JoshuaMichaelHanson/operation-dustoff',
+      label: 'GitHub',
+    },
+    image: artworkOperationDustoff,
+    presentation: 'showcase',
+  },
+  {
+    name: 'Agent Memory',
+    description:
+      'A Python CLI that stores project decisions and workflow notes in SQLite, with search and tools for sharing memory across agents and projects.',
+    link: {
+      href: 'https://github.com/JoshuaMichaelHanson/agent-memory-1',
+      label: 'GitHub',
+    },
+    image: artworkAgentMemory,
+    presentation: 'illustrated',
+  },
   {
     name: 'Rusty Zipper',
     description:
@@ -19,7 +59,7 @@ const projects = [
       href: 'https://github.com/JoshuaMichaelHanson/rusty-zipper-v1',
       label: 'github.com',
     },
-    logo: logoRustyZipper,
+    image: logoRustyZipper,
   },
   {
     name: 'Express CORS Proxy',
@@ -29,7 +69,7 @@ const projects = [
       href: 'https://github.com/JoshuaMichaelHanson/express-cors-proxy',
       label: 'github.com',
     },
-    logo: logoExpressCorsProxy,
+    image: logoExpressCorsProxy,
   },
   {
     name: 'Wilderness Winter Weather',
@@ -43,7 +83,7 @@ const projects = [
       href: 'https://github.com/JoshuaMichaelHanson/wilderness-winter-weather',
       label: 'GitHub',
     },
-    logo: logoWildernessWinterWeather,
+    image: logoWildernessWinterWeather,
   },
   {
     name: 'Mini Grep',
@@ -53,7 +93,17 @@ const projects = [
       href: 'https://github.com/JoshuaMichaelHanson/mini-grep',
       label: 'github.com',
     },
-    logo: logoMiniGrep,
+    image: logoMiniGrep,
+  },
+  {
+    name: "Dad's Garage",
+    description:
+      'A garage-themed birthday surprise celebrating a lifetime of memories.',
+    link: {
+      href: 'https://dads-bday.wilderness-code-clan.com/',
+      label: 'Live Site',
+    },
+    image: logoDadsGarage,
   },
   {
     name: 'National Parks',
@@ -63,9 +113,12 @@ const projects = [
       href: 'https://github.com/JoshuaMichaelHanson/national-parks',
       label: 'github.com',
     },
-    logo: logoNationalParks,
+    image: logoNationalParks,
   },
 ]
+
+const projectAction =
+  'rounded-sm transition hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 dark:hover:text-teal-300 dark:focus-visible:outline-teal-300'
 
 function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -80,7 +133,8 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: "Things I've been working on when the outdoors is not cooperating.",
+  description:
+    "Things I've been working on when the outdoors is not cooperating.",
 }
 
 export default function Projects() {
@@ -94,16 +148,35 @@ export default function Projects() {
         className="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
       >
         {projects.map((project) => (
-          <Card as="li" key={project.name}>
-            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-              <Image
-                src={project.logo}
-                alt=""
-                className="h-8 w-8"
-                unoptimized
-              />
-            </div>
-            <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
+          <Card
+            as="li"
+            key={project.name}
+            className={
+              project.presentation === 'showcase' ? 'sm:col-span-2' : undefined
+            }
+          >
+            {project.presentation ? (
+              <div className="relative z-10 h-44 w-full overflow-hidden rounded-2xl ring-1 ring-zinc-900/10 sm:h-48 lg:h-52 dark:ring-white/15">
+                <Image
+                  src={project.image}
+                  alt=""
+                  className="size-full object-cover"
+                  unoptimized
+                />
+              </div>
+            ) : (
+              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+                <Image
+                  src={project.image}
+                  alt=""
+                  className="h-8 w-8"
+                  unoptimized
+                />
+              </div>
+            )}
+            <h2
+              className={`mt-6 font-semibold text-zinc-800 dark:text-zinc-100 ${project.presentation === 'showcase' ? 'text-xl' : 'text-base'}`}
+            >
               <Card.Link
                 href={project.link.href}
                 target="_blank"
@@ -113,18 +186,18 @@ export default function Projects() {
               </Card.Link>
             </h2>
             <Card.Description>{project.description}</Card.Description>
-            <p className="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
+            <p className="relative z-30 mt-6 flex text-sm font-medium text-zinc-600 dark:text-zinc-300">
               <LinkIcon className="h-6 w-6 flex-none" />
               <span className="ml-2 flex items-center">
                 <Link
                   href={project.link.href}
-                  className="transition hover:text-teal-500"
+                  className={projectAction}
                   target="_blank"
                   rel="noreferrer"
                 >
                   {project.link.label}
                 </Link>
-                {'secondaryLink' in project && project.secondaryLink ? (
+                {project.secondaryLink && (
                   <>
                     <span
                       className="mx-2 text-zinc-300 dark:text-zinc-500"
@@ -134,14 +207,14 @@ export default function Projects() {
                     </span>
                     <Link
                       href={project.secondaryLink.href}
-                      className="transition hover:text-teal-500"
+                      className={projectAction}
                       target="_blank"
                       rel="noreferrer"
                     >
                       {project.secondaryLink.label}
                     </Link>
                   </>
-                ) : null}
+                )}
               </span>
             </p>
           </Card>

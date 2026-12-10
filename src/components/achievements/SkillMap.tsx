@@ -7,12 +7,12 @@ import styles from './expedition.module.css'
 
 const positions = [
   [16, 23],
-  [50, 23],
+  [50, 13],
   [84, 23],
   [16, 50],
   [84, 50],
   [16, 77],
-  [50, 77],
+  [50, 87],
   [84, 77],
 ]
 
@@ -124,6 +124,8 @@ export function SkillMap({
             </svg>
             {nodes.map(({ id }, index) => {
               const [x, y] = positions[index]
+              const isVertical = x === 50
+              const travel = isVertical ? 0.16 : 0.12
               return (
                 <span
                   key={id}
@@ -133,8 +135,9 @@ export function SkillMap({
                     {
                       left: `${50 + (x - 50) * 0.58}%`,
                       top: `${50 + (y - 50) * 0.58}%`,
-                      '--travel-x': `${(x - 50) * 0.12}cqw`,
-                      '--travel-y': `${(y - 50) * 0.12}cqh`,
+                      '--travel-x': `${(x - 50) * travel}cqw`,
+                      '--travel-y': `${(y - 50) * travel}cqh`,
+                      '--travel-duration': isVertical ? '5s' : undefined,
                       animationDelay: `${-index * 0.6}s`,
                     } as CSSProperties
                   }
