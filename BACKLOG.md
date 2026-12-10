@@ -29,6 +29,7 @@
 - [x] Feature Operation Dustoff and Agent Memory on `/projects` with original SVG artwork. Verified the build, lint, and both desktop and mobile card links.
 - [x] Add Dad’s Garage to the lower Projects grid with a small SVG badge and a live-site link. Verified the build, lint, and rendered card.
 - [x] Give the Data and Networking chips longer desktop connections and marker travel. Verified the production build and Chrome checks at desktop and mobile widths.
+- [x] Fix `/feed.xml` behind Dokploy’s HTTPS proxy. The regression check reproduced the HTTP 500 before the fix. After the fix, the production build returned RSS with all 10 articles and canonical links under both `next start` and `start-docker`.
 
 ## Round Notes (2026-02-22)
 - Source audit confirmed the next highest-priority unblocked item was `P0` primary-page cleanup (`projects`, `speaking`, `uses`, `articles` intro copy).

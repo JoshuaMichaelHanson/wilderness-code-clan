@@ -12,7 +12,8 @@
     "achievements:stage": "node --experimental-strip-types scripts/achievements/stage.mjs",
     "achievements:export": "node --experimental-strip-types scripts/achievements/export.mjs",
     "test:achievements": "node --experimental-strip-types --experimental-test-isolation=none --test scripts/achievements/*.test.mjs",
-    "test:achievements:route": "node scripts/achievements/route.integration.mjs"
+    "test:achievements:route": "node scripts/achievements/route.integration.mjs",
+    "test:feed": "node scripts/feed.integration.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.6",
