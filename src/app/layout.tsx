@@ -5,6 +5,8 @@ import { Layout } from '@/components/Layout'
 
 import '@/styles/tailwind.css'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+
 export const metadata: Metadata = {
   title: {
     template: '%s - Joshua M. Hanson',
@@ -13,11 +15,9 @@ export const metadata: Metadata = {
   },
   description:
     'I’m Josh Hanson, a senior software engineer and father based in Rochester, Minnesota. I write about software engineering, life, and the outdoors.',
-  alternates: {
-    types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
-    },
-  },
+  alternates: siteUrl
+    ? { types: { 'application/rss+xml': new URL('/feed.xml', siteUrl).href } }
+    : undefined,
 }
 
 export default function RootLayout({

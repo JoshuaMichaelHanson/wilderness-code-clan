@@ -2,12 +2,21 @@ import assert from 'assert'
 import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
 
-export async function GET(req: Request) {
+export async function GET() {
   let siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
   if (!siteUrl) {
     throw Error('Missing NEXT_PUBLIC_SITE_URL environment variable')
   }
+
+  let publicOrigin = new URL(siteUrl).origin
+  let feedUrl = new URL('/feed.xml', publicOrigin).href
+  let iconUrl = new URL('/favicon.ico', publicOrigin).href
+  // Next sets its listener origin before serving requests behind the HTTPS proxy.
+  let articleOrigin = new URL(
+    process.env.__NEXT_PRIVATE_ORIGIN ??
+      `http://localhost:${process.env.PORT ?? '3000'}`,
+  )
 
   let author = {
     name: 'Joshua M. Hanson',
@@ -19,13 +28,13 @@ export async function GET(req: Request) {
     description:
       'Notes from life in code, family trips, outdoor weekends, side projects, and the other things worth writing down.',
     author,
-    id: siteUrl,
-    link: siteUrl,
-    image: `${siteUrl}/favicon.ico`,
-    favicon: `${siteUrl}/favicon.ico`,
+    id: publicOrigin,
+    link: publicOrigin,
+    image: iconUrl,
+    favicon: iconUrl,
     copyright: `All rights reserved ${new Date().getFullYear()}`,
     feedLinks: {
-      rss2: `${siteUrl}/feed.xml`,
+      rss: feedUrl,
     },
   })
 
@@ -36,11 +45,38 @@ export async function GET(req: Request) {
     .map((key) => key.slice(2).replace(/\/page\.mdx$/, ''))
 
   for (let id of articleIds) {
-    let url = String(new URL(`/articles/${id}`, req.url))
-    let html = await (await fetch(url)).text()
+    let articlePath = `/articles/${id}`
+    let options: RequestInit = {
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(10_000),
+    }
+    let response = await fetch(
+      new URL(articlePath, articleOrigin),
+      options,
+    ).catch((error: unknown) => {
+      if (
+        articleOrigin.hostname !== 'localhost' ||
+        !(error instanceof TypeError) ||
+        (error.cause as NodeJS.ErrnoException | undefined)?.code !==
+          'ECONNREFUSED'
+      ) {
+        throw error
+      }
+
+      // Next advertises localhost even when bound to an IPv4 wildcard.
+      articleOrigin.hostname = '127.0.0.1'
+      return fetch(new URL(articlePath, articleOrigin), options)
+    })
+    if (!response.ok) {
+      throw new Error(
+        `Could not load RSS article ${id} (HTTP ${response.status})`,
+      )
+    }
+    let html = await response.text()
     let $ = cheerio.load(html)
 
-    let publicUrl = `${siteUrl}/articles/${id}`
+    let publicUrl = new URL(articlePath, publicOrigin).href
     let article = $('article').first()
     let title = article.find('h1').first().text()
     let date = article.find('time').first().attr('datetime')

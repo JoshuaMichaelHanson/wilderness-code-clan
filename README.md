@@ -35,13 +35,15 @@ npm run build
 npm run lint
 ```
 
+After a production build, run `npm run test:feed` with the same `NEXT_PUBLIC_SITE_URL` in your shell to verify the RSS feed behind an HTTPS proxy.
+
 ## Content Model
 
 - Static pages live in `src/app/*/page.tsx`.
 - Long-form posts live in `src/app/articles/<slug>/page.mdx`.
 - Each article exports an `article` object with `title`, `description`, `author`, and `date`.
 - Article aggregation happens in `src/lib/articles.ts`.
-- RSS generation lives in `src/app/feed.xml/route.ts` and depends on `NEXT_PUBLIC_SITE_URL`.
+- The RSS route in `src/app/feed.xml/route.ts` fetches rendered articles from the local Next.js listener and uses `NEXT_PUBLIC_SITE_URL` for public links.
 - Local images are stored under `src/images/`.
 
 ## Current Status
@@ -50,7 +52,6 @@ npm run lint
 - Article archive has been replaced with 10 personal placeholder posts.
 - Remaining template-heavy primary content is mostly the intro copy on `articles`.
 - Placeholder links still exist on Home/About.
-- RSS description is still generic and needs a site-authentic replacement.
 
 ## Repo Docs
 
